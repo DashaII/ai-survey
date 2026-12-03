@@ -1,0 +1,3260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI in Research Survey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a research report — sticky chapter index on wide screens, one reading column, figures run wider than the text. */
+:root {
+  --bg: #f7f7f4; --surface: #fcfcfb; --ink: #16181d; --ink-2: #4c4f57; --muted: #7d7f86;
+  --rule: #dfdfd8; --accent: #1c5cab; --accent-soft: #e6eef8; --note: #fff6e0; --note-rule: #e3b84f;
+  --f-head: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #15171b; --surface: #1d2025; --ink: #ecedf0; --ink-2: #b9bcc4; --muted: #8b8f98;
+  --rule: #2e3239; --accent: #7fb0ec; --accent-soft: #1d2a3c; --note: #2a2516; --note-rule: #a9862f; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #15171b; --surface: #1d2025; --ink: #ecedf0; --ink-2: #b9bcc4; --muted: #8b8f98;
+  --rule: #2e3239; --accent: #7fb0ec; --accent-soft: #1d2a3c; --note: #2a2516; --note-rule: #a9862f; color-scheme: dark; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--ink); font: 16px/1.62 var(--f-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.shell { max-width: 1240px; margin: 0 auto; padding-block: 40px 80px; display: grid; gap: 48px;
+  grid-template-columns: 220px minmax(0, 1fr); align-items: start; }
+nav.toc { position: sticky; top: calc(24px + env(safe-area-inset-top, 0px)); max-height: calc(100vh - 48px);
+  overflow: auto; font-size: 13.5px; }
+nav.toc .toc-title { font: 600 11px/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+  margin-bottom: 12px; }
+nav.toc ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+nav.toc a { color: var(--ink-2); text-decoration: none; display: block; padding: 4px 8px; border-radius: 6px; }
+nav.toc a:hover, nav.toc a:focus-visible { background: var(--accent-soft); color: var(--ink); }
+nav.toc .toc-l1 a { font-weight: 600; color: var(--ink); margin-top: 8px; }
+nav.toc .toc-l2 a { padding-left: 18px; }
+main { min-width: 0; }
+header.masthead { border-bottom: 1px solid var(--rule); padding-bottom: 24px; margin-bottom: 8px; }
+.kicker { font: 500 12px/1.4 var(--f-mono); color: var(--accent); letter-spacing: .04em; }
+h1.title { font: 600 clamp(28px, 4vw, 40px)/1.15 var(--f-head); margin: 8px 0 10px; text-wrap: balance; }
+.meta { color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.content { max-width: 760px; }
+.content h1 { font: 600 28px/1.25 var(--f-head); margin: 64px 0 12px; padding-top: 20px; border-top: 2px solid var(--ink);
+  text-wrap: balance; scroll-margin-top: 16px; }
+.content h2 { font: 600 21px/1.3 var(--f-head); margin: 44px 0 8px; text-wrap: balance; scroll-margin-top: 16px; }
+.content p, .content li { color: var(--ink); max-width: 68ch; }
+.content ul, .content ol { padding-left: 1.3em; display: grid; gap: 6px; }
+.content a { color: var(--accent); }
+.content code { font: 0.88em var(--f-mono); background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
+p.note { background: var(--note); border-left: 3px solid var(--note-rule); padding: 10px 14px; border-radius: 0 6px 6px 0; }
+.table-cap { margin: 22px 0 -10px; font-size: 13.5px; color: var(--ink-2); max-width: none; }
+.table-cap + .table-wrap { margin-top: 0; }
+.table-wrap { overflow-x: auto; margin: 18px 0 22px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 600; color: var(--ink-2); font-size: 12.5px; letter-spacing: .02em; background: var(--accent-soft); }
+tr:last-child td { border-bottom: 0; }
+/* Figures break out of the text column to use the full width */
+figure.fig { margin: 22px 0 28px; width: min(100%, 1000px); max-width: calc(100vw - 32px); }
+@media (min-width: 1200px) { figure.fig { width: 960px; } }
+.fig-btn { display: block; width: 100%; padding: 10px; border: 1px solid var(--rule); border-radius: 10px;
+  background: #fcfcfb; cursor: zoom-in; }
+.fig-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.fig-btn img { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { font-size: 13.5px; color: var(--ink-2); margin-top: 8px; display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.fig-no { font: 500 12.5px var(--f-mono); color: var(--accent); }
+.fig-hint { color: var(--muted); margin-left: auto; font-size: 12.5px; }
+/* Tabbed figure: same view for different groups of respondents */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.tabs button { font: 500 13.5px var(--f-body); color: var(--ink-2); background: var(--surface); border: 1px solid var(--rule);
+  border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.tabs button:hover { border-color: var(--accent); color: var(--ink); }
+.tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[role="tabpanel"][hidden] { display: none; }
+/* Lightbox */
+.lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(10, 12, 16, .88); display: grid;
+  grid-template-rows: auto 1fr; padding: calc(12px + env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px))
+  calc(12px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); }
+.lb-bar { display: flex; align-items: center; gap: 12px; color: #ecedf0; font-size: 14px; padding-bottom: 10px; }
+.lb-bar span { flex: 1; min-width: 0; }
+.lightbox[hidden] { display: none; }
+.lb-bar button { font: 600 14px var(--f-body); color: #15171b; background: #ecedf0; border: 0; border-radius: 6px;
+  padding: 8px 14px; cursor: pointer; }
+.lb-stage { overflow: auto; background: #fcfcfb; border-radius: 8px; }
+.lb-stage img { display: block; max-width: none; width: 100%; height: auto; cursor: zoom-in; }
+.lb-stage.actual img { width: auto; cursor: zoom-out; }
+@media (max-width: 960px) {
+  .shell { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-block: 24px 64px; }
+  nav.toc { position: static; max-height: none; border: 1px solid var(--rule); border-radius: 8px; padding: 12px; background: var(--surface); }
+  .fig-hint { display: none; }
+}
+</style>
+
+<div class="shell">
+  <nav class="toc" aria-label="Contents">
+    <div class="toc-title">Contents</div>
+    <ul><li class="toc-l1"><a href="#chapter-1-who-is-in-the-sample-and-does-quot-oth">Chapter 1. Who is in the sample, and does &quot;Other&quot; fit?</a></li>
+<li class="toc-l2"><a href="#1-1-kept-respondents-by-field-group">1.1 Kept respondents by field group</a></li>
+<li class="toc-l2"><a href="#1-2-experience-by-publication-venue">1.2 Experience by publication venue</a></li>
+<li class="toc-l2"><a href="#1-3-research-areas-by-venue-group">1.3 Research areas by venue group</a></li>
+<li class="toc-l2"><a href="#1-4-ai-use-by-experience-and-venue">1.4 AI use by experience and venue</a></li>
+<li class="toc-l1"><a href="#chapter-2-geography">Chapter 2. Geography</a></li>
+<li class="toc-l2"><a href="#2-1-region-sub-region-and-country">2.1 Region, sub-region and country</a></li>
+<li class="toc-l2"><a href="#2-2-experience-and-publication-venue-by-region">2.2 Experience and publication venue by region</a></li>
+<li class="toc-l1"><a href="#chapter-3-demographics">Chapter 3. Demographics</a></li>
+<li class="toc-l2"><a href="#3-1-roles-supervision-and-hands-on-work-by-exper">3.1 Roles, supervision and hands-on work by experience</a></li>
+<li class="toc-l2"><a href="#3-2-gender-and-english-as-a-first-language">3.2 Gender and English as a first language</a></li>
+<li class="toc-l2"><a href="#3-3-main-research-setting">3.3 Main research setting</a></li>
+<li class="toc-l1"><a href="#chapter-4-ai-use-tools-and-limits">Chapter 4. AI use, tools and limits</a></li>
+<li class="toc-l2"><a href="#4-1-frequency-of-ai-use-by-experience">4.1 Frequency of AI use by experience</a></li>
+<li class="toc-l2"><a href="#4-2-tools-used-and-how-they-are-accessed">4.2 Tools used and how they are accessed</a></li>
+<li class="toc-l2"><a href="#4-3-top-3-tools-and-access-routes-by-experience">4.3 Top 3 tools and access routes by experience</a></li>
+<li class="toc-l2"><a href="#4-4-limits-on-ai-use-ai-users">4.4 Limits on AI use — AI users</a></li>
+<li class="toc-l2"><a href="#4-5-limits-on-ai-use-by-experience-ai-users">4.5 Limits on AI use by experience — AI users</a></li>
+<li class="toc-l2"><a href="#4-6-limits-on-ai-use-non-users">4.6 Limits on AI use — non-users</a></li>
+<li class="toc-l1"><a href="#chapter-5-how-much-of-the-work-ai-does-section-d">Chapter 5. How much of the work AI does (section D)</a></li>
+<li class="toc-l2"><a href="#5-1-all-respondents">5.1 All respondents</a></li>
+<li class="toc-l2"><a href="#5-2-by-years-of-experience">5.2 By years of experience</a></li>
+<li class="toc-l2"><a href="#5-3-four-profile-groups">5.3 Four profile groups</a></li>
+<li class="toc-l2"><a href="#5-4-section-d-for-the-four-profile-groups">5.4 Section D for the four profile groups</a></li>
+<li class="toc-l2"><a href="#5-5-other-research-tasks-free-text">5.5 Other research tasks (free text)</a></li>
+<li class="toc-l2"><a href="#5-6-ai-use-per-research-stage-and-what-is-new-si">5.6 AI use per research stage and what is new since 2026 (E1)</a></li>
+<li class="toc-l2"><a href="#5-7-ai-use-per-stage-and-what-is-new-since-2026-">5.7 AI use per stage and what is new since 2026, by experience</a></li>
+<li class="toc-l2"><a href="#5-8-who-does-each-research-stage-better-research">5.8 Who does each research stage better: researcher or AI? (E2)</a></li>
+<li class="toc-l2"><a href="#5-9-researcher-or-ai-by-experience-e2">5.9 Researcher or AI, by experience (E2)</a></li>
+<li class="toc-l2"><a href="#5-10-how-much-ai-does-vs-who-does-it-better-d-an">5.10 How much AI does vs who does it better (D and E2, AI users)</a></li>
+<li class="toc-l2"><a href="#5-11-how-often-ai-is-used-vs-how-much-of-the-wor">5.11 How often AI is used vs how much of the work it does (C1 and D)</a></li>
+<li class="toc-l1"><a href="#chapter-6-effects-of-ai-benefits-and-concerns-se">Chapter 6. Effects of AI, benefits and concerns (section F)</a></li>
+<li class="toc-l2"><a href="#6-1-how-ai-is-affecting-productivity-and-quality">6.1 How AI is affecting productivity and quality (F1)</a></li>
+<li class="toc-l2"><a href="#6-2-who-ai-helps-and-who-it-hurts-f2">6.2 Who AI helps and who it hurts (F2)</a></li>
+<li class="toc-l2"><a href="#6-3-why-respondents-see-it-this-way-f3-free-text">6.3 Why respondents see it this way (F3, free text)</a></li>
+<li class="toc-l2"><a href="#6-4-main-benefits-and-concerns-f4-f6">6.4 Main benefits and concerns (F4, F6)</a></li>
+<li class="toc-l2"><a href="#6-5-felt-in-respondents-own-work-f5-f7">6.5 Felt in respondents&#x27; own work (F5, F7)</a></li>
+<li class="toc-l2"><a href="#6-6-top-three-benefits-and-concerns-by-group-f4-">6.6 Top three benefits and concerns by group (F4, F6)</a></li>
+<li class="toc-l2"><a href="#6-7-the-writing-benefit-and-native-english-f4-f5">6.7 The writing benefit and native English (F4, F5, B2)</a></li>
+<li class="toc-l2"><a href="#6-8-estimated-ai-use-in-the-field-f8-f9">6.8 Estimated AI use in the field (F8, F9)</a></li>
+<li class="toc-l2"><a href="#6-9-estimates-compared-with-respondents-own-use-">6.9 Estimates compared with respondents&#x27; own use (F8, F9, C1)</a></li>
+<li class="toc-l2"><a href="#6-10-anything-else-final-question-free-text">6.10 Anything else? (final question, free text)</a></li>
+<li class="toc-l1"><a href="#chapter-7-supervision-sections-g-and-h">Chapter 7. Supervision (sections G and H)</a></li>
+<li class="toc-l2"><a href="#7-1-most-important-source-of-help-g1">7.1 Most important source of help (G1)</a></li>
+<li class="toc-l2"><a href="#7-2-supervision-and-ai-from-the-student-s-side-g">7.2 Supervision and AI from the student&#x27;s side (G2, G3)</a></li>
+<li class="toc-l2"><a href="#7-3-the-supervisor-s-stance-on-ai-perceived-vs-o">7.3 The supervisor&#x27;s stance on AI: perceived vs own (G4, H5)</a></li>
+<li class="toc-l2"><a href="#7-4-supervisors-practice-h1-h4">7.4 Supervisors&#x27; practice (H1, H4)</a></li>
+<li class="toc-l2"><a href="#7-5-what-changed-compared-with-two-years-ago-h2-">7.5 What changed compared with two years ago (H2, H3; supervising 3+ years, n = 90)</a></li>
+<li class="toc-l2"><a href="#7-6-the-six-hypotheses">7.6 The six hypotheses</a></li>
+<li class="toc-l2"><a href="#7-7-further-patterns">7.7 Further patterns</a></li>
+<li class="toc-l2"><a href="#7-8-student-supervisors-a-more-ai-positive-kind-">7.8 Student-supervisors: a more AI-positive kind of supervisor</a></li>
+<li class="toc-l1"><a href="#chapter-8-equity-in-research">Chapter 8. Equity in research</a></li>
+<li class="toc-l2"><a href="#8-1-publishing-pressure-who-feels-it">8.1 Publishing pressure: who feels it?</a></li>
+<li class="toc-l1"><a href="#open-questions">Open questions</a></li>
+<li class="toc-l1"><a href="#completion-time-by-length">Completion time by length</a></li>
+<li class="toc-l2"><a href="#data-quality-flags">Data-quality flags</a></li>
+<li class="toc-l2"><a href="#speeders-rule-r4">Speeders (rule R4)</a></li></ul>
+  </nav>
+  <main>
+    <header class="masthead">
+      <div class="kicker">SURVEY ANALYSIS · AI IN RESEARCH</div>
+      <h1 class="title">AI in Research Survey — Sample Screening and Profile</h1>
+      <div class="meta"><span>24 November 2026</span><span>325 researchers analysed (344 complete responses)</span><span>42 figures, 44 tables</span></div>
+    </header>
+    <article class="content">
+<p>The analysis sample is 325 researchers: 344 complete responses with consent minus 19 excluded by four screening rules (field and role of respondents who publish in other venues or do not publish, and speeders). Chapter 1 shows the rules, who was kept and whether the &quot;Other&quot; venue group behaves like the rest; chapter 2 shows the geographic profile.</p>
+<ul>
+<li><strong>Data:</strong> survey export of 17 Nov 2026, complete responses only (last page reached). One response that declined consent, and was therefore sent straight to the last page, is dropped. The 329 complete responses of the 10 Nov export are unchanged; 15 are new.</li>
+<li><strong>Target population:</strong> researchers working in or close to NLP, ML or AI; practitioners who do not do research are excluded, students without papers yet are kept.</li>
+<li><strong>Data quality:</strong> speeders are excluded (rule R4, see <em>Speeders</em>); the other data-quality flags (contradictions, identical answers) and the original Exclude column are not applied.</li>
+</ul>
+<h1 id="chapter-1-who-is-in-the-sample-and-does-quot-oth">Chapter 1. Who is in the sample, and does &quot;Other&quot; fit?</h1>
+<p>Respondents who identified as NLP/AI researchers are included unless one of four explicit rules applies (decided 24 Nov 2026 with the advisors). The 92 respondents who chose <em>Other venues</em> (83) or <em>I don't publish research papers</em> (9) in A2 were reviewed one by one against rules R1–R3; R4 applies to everyone.</p>
+<p class="table-cap" id="table-1"><span class="fig-no">Table 1</span> Screening rules and the respondents they exclude</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Rule</th>
+  <th>Definition</th>
+  <th>Excluded</th>
+  <th>IDs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>R1. No research area</td>
+  <td><em>Other venues</em> or <em>I don't publish</em>, and no listed A3 area (only the <em>Other</em> text). <em>Applications</em> counts as an area.</td>
+  <td>4</td>
+  <td>194, 253, 332, 336</td>
+</tr>
+<tr>
+  <td>R2. Not a researcher</td>
+  <td><em>I don't publish</em> and an industry, product or applied role (A4)</td>
+  <td>4</td>
+  <td>418, 433, 446, 570</td>
+</tr>
+<tr>
+  <td>R3. Other field</td>
+  <td>The A3 <em>Other</em> text or the affiliation names a field outside NLP/AI (commerce, education, literature, astronomy, medicine, anthropology, archaeology)</td>
+  <td>8</td>
+  <td>6, 169, 192, 241, 276, 307, 402, 442</td>
+</tr>
+<tr>
+  <td>R4. Speeder</td>
+  <td>Finished in less than half the typical time for the pages they were shown (all respondents; see <em>Speeders</em>)</td>
+  <td>3</td>
+  <td>25, 401, 621</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Kept:</strong> 71 of the 83 <em>Other venues</em> and 5 of the 9 <em>I don't publish</em> respondents (students and early-career researchers without papers, none in industry).</li>
+<li><em>Applications</em> alone is not a reason to exclude: five respondents from NLP and ML venues also chose only <em>Applications</em>.</li>
+</ul>
+<p>All decisions and the reasoning per respondent are documented in <code>screening_decisions.md</code> (section 0); the review tables are <code>data/other_venues_review.csv</code> and <code>data/no_papers_review.csv</code>.</p>
+<h2 id="1-1-kept-respondents-by-field-group">1.1 Kept respondents by field group</h2>
+<p>Of the 76 kept, computer science / NLP &amp; ML is the largest group (36), then linguistics (26) and other (14: social science &amp; ethics, and respondents with only <em>Applications</em>). Groups are based mainly on A3 areas; affiliation and free text decided the ambiguous cases.</p>
+<figure class="fig" id="fig-1"><button class="fig-btn" type="button" data-full="fig/A2_other_no_papers_groups.png" data-caption="Figure 1. Kept respondents from Other venues and I don&#x27;t publish, by field group" aria-label="Enlarge figure 1: Kept respondents from Other venues and I don&#x27;t publish, by field group"><img src="fig/A2_other_no_papers_groups.png" alt="Kept respondents from Other venues and I don&#x27;t publish, by field group" loading="lazy"></button><figcaption><span class="fig-no">Figure 1</span> Kept respondents from Other venues and I don&#x27;t publish, by field group <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<ul>
+<li><strong>Computer science / NLP &amp; ML (33 + 3):</strong> NLP/ML method areas without linguistics (language models, IE, agents, datasets, MT, multimodality); CS clues in affiliation or free text such as data engineering, computer systems, AI for science, security.</li>
+<li><strong>Linguistics (24 + 2):</strong> chose <em>Linguistics and semantics</em>, alone or with other areas; often with datasets, MT or applications; free text on corpora, linguistic work, digital humanities.</li>
+<li><strong>Other (14):</strong> computational social science and/or ethics / human-centered AI, including science and technology studies (10), and respondents who chose only <em>Applications</em> and named no field (4); mostly low confidence (one or two broad areas).</li>
+<li><strong>No papers yet (5):</strong> early-career respondents (0–3 years), four with a supervisor and one independent, split into linguistics (2) and CS / NLP &amp; ML (3).</li>
+</ul>
+<p>A separate human-computer interaction group was considered, but no respondent fitted it clearly.</p>
+<h2 id="1-2-experience-by-publication-venue">1.2 Experience by publication venue</h2>
+<p>&quot;Other&quot; is the most senior venue group: 26% have 16+ years of research experience, against 17% in NLP venues and 9% in ML and AI venues. &quot;Other&quot; here means <em>Other venues</em> + <em>I don't publish</em> after screening (76).</p>
+<figure class="fig" id="fig-2"><button class="fig-btn" type="button" data-full="fig/A2_venue_experience.png" data-caption="Figure 2. Experience profile by main publication venue" aria-label="Enlarge figure 2: Experience profile by main publication venue"><img src="fig/A2_venue_experience.png" alt="Experience profile by main publication venue" loading="lazy"></button><figcaption><span class="fig-no">Figure 2</span> Experience profile by main publication venue <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<ul>
+<li>ML and AI venues (47) and Both equally (46) are the youngest groups: 40% and 46% have 0–3 years.</li>
+<li>NLP venues (156) sit in between, with the largest share at 4–6 years (28%).</li>
+<li>&quot;Other&quot; is closest to NLP venues in the middle bands (7–15 years), but has fewer early-career and more senior respondents.</li>
+</ul>
+<h2 id="1-3-research-areas-by-venue-group">1.3 Research areas by venue group</h2>
+<p>In research areas, &quot;Other&quot; matches the NLP venue group, not the ML and AI groups: its top areas are linguistics, datasets &amp; evaluation and applications (34% each), while language models (11%) and agents (8%) stay low. Area names in blue are the top 3 areas of NLP venues; names in green are the top 3 of ML and AI venues. <em>Applications</em> is shown in pink in every panel.</p>
+<figure class="fig" id="fig-3"><button class="fig-btn" type="button" data-full="fig/A2_venue_top_areas.png" data-caption="Figure 3. Top 7 research areas by venue group and for the Other group split by field" aria-label="Enlarge figure 3: Top 7 research areas by venue group and for the Other group split by field"><img src="fig/A2_venue_top_areas.png" alt="Top 7 research areas by venue group and for the Other group split by field" loading="lazy"></button><figcaption><span class="fig-no">Figure 3</span> Top 7 research areas by venue group and for the Other group split by field <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<p class="table-cap" id="table-2"><span class="fig-no">Table 2</span> Most chosen research areas (A3) by venue group and Other subgroup</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Group</th>
+  <th>Most chosen areas (% of the group)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>NLP venues (156)</td>
+  <td>Datasets &amp; evaluation 53, Linguistics 32, Multilinguality &amp; MT 24, Applications 21</td>
+</tr>
+<tr>
+  <td>ML and AI venues (47)</td>
+  <td>Language models 40, Agents 32, Interpretability 23; linguistics and MT 0</td>
+</tr>
+<tr>
+  <td>Both equally (46)</td>
+  <td>Language models 48, Datasets 37, Agents 33 — a genuine mix of the two profiles</td>
+</tr>
+<tr>
+  <td>Other (76)</td>
+  <td>Linguistics 34, Datasets 34, Applications 34, IE &amp; retrieval 20, Computational social science 20</td>
+</tr>
+<tr>
+  <td>— Linguistics (26)</td>
+  <td>All three NLP top areas; Applications 31, Datasets 27</td>
+</tr>
+<tr>
+  <td>— CS / NLP &amp; ML (36)</td>
+  <td>Datasets 47, IE &amp; retrieval 42, Language models 22, Applications 22</td>
+</tr>
+<tr>
+  <td>— Other (14)</td>
+  <td>Applications 71, Computational social science 43, Ethics 29</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>IE &amp; retrieval in the CS subgroup.</strong> This single survey option merges two communities. Information retrieval has its own venues (SIGIR, ECIR, CIKM, WSDM, The Web Conference, TREC/CLEF), with NLP venues as a growing second outlet since dense retrieval and RAG. Information extraction is core NLP, but applied extraction also goes to knowledge-graph, database, data-mining and domain venues (e.g. ISWC, VLDB, KDD, BioNLP/AMIA). Choosing <em>Other venues</em> is therefore plausible for these researchers; they are within the target population.</p>
+<h2 id="1-4-ai-use-by-experience-and-venue">1.4 AI use by experience and venue</h2>
+<p>&quot;Other&quot; uses AI the least: 55% use AI tools in general at least weekly and 39% use AI agents, against 72% and 46% in NLP venues. Weekly use = C1 <em>Weekly</em> or <em>Daily or more</em>; 11–15 and 16+ years are combined into 11+.</p>
+<figure class="fig" id="fig-4"><button class="fig-btn" type="button" data-full="fig/C1_use_by_experience_and_venue.png" data-caption="Figure 4. Regular AI use by experience, per venue group and Other subgroup" aria-label="Enlarge figure 4: Regular AI use by experience, per venue group and Other subgroup"><img src="fig/C1_use_by_experience_and_venue.png" alt="Regular AI use by experience, per venue group and Other subgroup" loading="lazy"></button><figcaption><span class="fig-no">Figure 4</span> Regular AI use by experience, per venue group and Other subgroup <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<p class="table-cap" id="table-3"><span class="fig-no">Table 3</span> Weekly AI use (C1) by venue group</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Venue group</th>
+  <th>AI tools at least weekly</th>
+  <th>AI agents at least weekly</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>ML and AI venues (47)</td>
+  <td>91%</td>
+  <td>79%</td>
+</tr>
+<tr>
+  <td>Both equally (46)</td>
+  <td>85%</td>
+  <td>67%</td>
+</tr>
+<tr>
+  <td>NLP venues (156)</td>
+  <td>72%</td>
+  <td>46%</td>
+</tr>
+<tr>
+  <td>Other (76)</td>
+  <td>55%</td>
+  <td>39%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>In every group, use falls with experience; the drop is steepest in &quot;Other&quot;.</li>
+<li>Early-career &quot;Other&quot; respondents (0–6 years) are close to NLP venues (73–78% general use).</li>
+<li>Among 11+ years, &quot;Other&quot; uses AI tools less than NLP venues (32% vs 62%), while agent use is similar (23% vs 28%).</li>
+<li>Within &quot;Other&quot;, the CS / NLP &amp; ML subgroup looks most like NLP venues; linguistics uses AI less at every experience level; the other subgroup (14) is too small to read.</li>
+</ul>
+<p><strong>Who does not use AI?</strong> The next chart repeats the one above for respondents who <strong>never</strong> use AI tools in general (C1 <em>Never</em>, dark violet: the 50 non-users of this report) and for those who use them <strong>monthly or less often</strong> (<em>Monthly</em> + <em>Less than monthly</em>, light violet: 39 respondents). Each bar shows the share and the count, e.g. <em>11% (4 of 37)</em>. Together with the weekly users above, the three shares add up to 100% for every experience group.</p>
+<figure class="fig" id="fig-5"><button class="fig-btn" type="button" data-full="fig/C1_nonuse_by_experience_and_venue.png" data-caption="Figure 5. Non-use and occasional use of AI tools in general (C1) by experience, per venue group and Other subgroup" aria-label="Enlarge figure 5: Non-use and occasional use of AI tools in general (C1) by experience, per venue group and Other subgroup"><img src="fig/C1_nonuse_by_experience_and_venue.png" alt="Non-use and occasional use of AI tools in general (C1) by experience, per venue group and Other subgroup" loading="lazy"></button><figcaption><span class="fig-no">Figure 5</span> Non-use and occasional use of AI tools in general (C1) by experience, per venue group and Other subgroup <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<p class="table-cap" id="table-4"><span class="fig-no">Table 4</span> Where the non-users come from: non-users (C1 Never) and occasional users by venue group</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Group</th>
+  <th>Respondents</th>
+  <th>Non-users</th>
+  <th>Non-users, % of group</th>
+  <th>Share of all 50 non-users</th>
+  <th>Monthly or less often, % of group</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>NLP venues</td>
+  <td>156</td>
+  <td>24</td>
+  <td>15%</td>
+  <td>48%</td>
+  <td>13%</td>
+</tr>
+<tr>
+  <td>ML and AI venues</td>
+  <td>47</td>
+  <td>3</td>
+  <td>6%</td>
+  <td>6%</td>
+  <td>2%</td>
+</tr>
+<tr>
+  <td>Both equally</td>
+  <td>46</td>
+  <td>4</td>
+  <td>9%</td>
+  <td>8%</td>
+  <td>7%</td>
+</tr>
+<tr>
+  <td>Other</td>
+  <td>76</td>
+  <td>19</td>
+  <td>25%</td>
+  <td>38%</td>
+  <td>20%</td>
+</tr>
+<tr>
+  <td>— Linguistics</td>
+  <td>26</td>
+  <td>9</td>
+  <td>35%</td>
+  <td>18%</td>
+  <td>12%</td>
+</tr>
+<tr>
+  <td>— CS / NLP &amp; ML</td>
+  <td>36</td>
+  <td>6</td>
+  <td>17%</td>
+  <td>12%</td>
+  <td>25%</td>
+</tr>
+<tr>
+  <td>— Other</td>
+  <td>14</td>
+  <td>4</td>
+  <td>29%</td>
+  <td>8%</td>
+  <td>21%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Non-use is mainly a matter of seniority.</strong> 28 of the 50 non-users (56%) have 11+ years of experience: 28% of all 11+ respondents never use AI tools, against 15% at 7–10 years and 8% at 0–6.</li>
+<li><strong>Half of the non-users publish in NLP venues (24),</strong> because NLP venues are the largest group; their rate (15%) is the sample average.</li>
+<li><strong>&quot;Other&quot; has the highest rate (25%),</strong> driven by linguistics (35%) and by senior respondents: 39% of &quot;Other&quot; respondents with 11+ years never use AI tools.</li>
+<li><strong>ML and AI venues have almost no non-users:</strong> only 3, all with 11+ years (half of that cell of 6); nobody with fewer than 11 years.</li>
+<li><strong>Occasional use is most common in &quot;Other&quot; (20%),</strong> especially among CS / NLP &amp; ML respondents there (25%), and rarest in ML and AI venues (2%).</li>
+<li>Many cells are small (grey row labels in the chart: fewer than 5 respondents); read single cells as indicative only.</li>
+</ul>
+<p><strong>Can &quot;Other&quot; be blended with the rest?</strong> In research areas &quot;Other&quot; behaves like an older, more applied version of the NLP group, so blending is defensible. In AI use it is lower, partly but not fully explained by its older profile.</p>
+<p class="note"><strong>Recommended (for future):</strong> report key results with and without "Other" (a sensitivity check), or account for experience, and note that the gap comes mainly from the linguistics subgroup and senior respondents.</p>
+
+<h1 id="chapter-2-geography">Chapter 2. Geography</h1>
+<p>Half of the sample is based in Europe (50%), followed by Asia (22%) and the Americas (19%); 7% did not name a country. Countries (A6) are grouped by the UN M49 standard into regions and sub-regions (<a href="https://unstats.un.org/unsd/methodology/m49/overview/">UN Statistics Division, M49</a>); all figures use the 325 kept respondents.</p>
+<h2 id="2-1-region-sub-region-and-country">2.1 Region, sub-region and country</h2>
+<p>Five countries account for 61% of respondents: Germany (61), the United States (55), China (39), France (22) and the United Kingdom (20). Regions and sub-regions are sorted by size; only sub-regions with respondents are shown.</p>
+<figure class="fig" id="fig-6"><button class="fig-btn" type="button" data-full="fig/A6_region_subregion_country.png" data-caption="Figure 6. Country of main affiliation by UN M49 region, sub-region and country" aria-label="Enlarge figure 6: Country of main affiliation by UN M49 region, sub-region and country"><img src="fig/A6_region_subregion_country.png" alt="Country of main affiliation by UN M49 region, sub-region and country" loading="lazy"></button><figcaption><span class="fig-no">Figure 6</span> Country of main affiliation by UN M49 region, sub-region and country <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<p class="table-cap" id="table-5"><span class="fig-no">Table 5</span> Respondents by region, with the largest sub-regions and countries (A6)</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Region</th>
+  <th>Respondents</th>
+  <th>Largest sub-regions and countries</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Europe</td>
+  <td>162 (50%)</td>
+  <td>Western Europe 103 (Germany 61, France 22), Northern Europe 33 (UK 20), Eastern Europe 17 (Czechia 7), Southern Europe 9</td>
+</tr>
+<tr>
+  <td>Asia</td>
+  <td>72 (22%)</td>
+  <td>Eastern Asia 45 (China 39), Western Asia 14 (UAE 11), Southern Asia 12 (India 11), South-eastern Asia 1</td>
+</tr>
+<tr>
+  <td>Americas</td>
+  <td>61 (19%)</td>
+  <td>Northern America 60 (US 55, Canada 5), Latin America &amp; Caribbean 1</td>
+</tr>
+<tr>
+  <td>Oceania</td>
+  <td>6 (2%)</td>
+  <td>Australia 5, New Zealand 1</td>
+</tr>
+<tr>
+  <td>Africa</td>
+  <td>2 (0.7%)</td>
+  <td>Nigeria 1, South Africa 1</td>
+</tr>
+<tr>
+  <td>No answer</td>
+  <td>22 (7%)</td>
+  <td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-2-experience-and-publication-venue-by-region">2.2 Experience and publication venue by region</h2>
+<p>Asia stands out: it is the youngest region (42% with 0–3 years) and the most ML-oriented (only 26% publish mainly in NLP venues, 63% in both or in ML and AI venues). Europe and the Americas look alike, with about half publishing mainly in NLP venues.</p>
+<figure class="fig" id="fig-7"><button class="fig-btn" type="button" data-full="fig/A6_region_experience_venue.png" data-caption="Figure 7. Experience and publication-venue profile by region" aria-label="Enlarge figure 7: Experience and publication-venue profile by region"><img src="fig/A6_region_experience_venue.png" alt="Experience and publication-venue profile by region" loading="lazy"></button><figcaption><span class="fig-no">Figure 7</span> Experience and publication-venue profile by region <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<p class="table-cap" id="table-6"><span class="fig-no">Table 6</span> Experience (A1) and main publication venue (A2) by region</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Region</th>
+  <th>0–3 years</th>
+  <th>16+ years</th>
+  <th>NLP venues</th>
+  <th>Both equally</th>
+  <th>ML and AI venues</th>
+  <th>Other</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>All (325)</td>
+  <td>28%</td>
+  <td>18%</td>
+  <td>48%</td>
+  <td>14%</td>
+  <td>15%</td>
+  <td>23%</td>
+</tr>
+<tr>
+  <td>Europe (162)</td>
+  <td>26%</td>
+  <td>22%</td>
+  <td>53%</td>
+  <td>6%</td>
+  <td>11%</td>
+  <td>30%</td>
+</tr>
+<tr>
+  <td>Asia (72)</td>
+  <td>42%</td>
+  <td>8%</td>
+  <td>26%</td>
+  <td>36%</td>
+  <td>26%</td>
+  <td>11%</td>
+</tr>
+<tr>
+  <td>Americas (61)</td>
+  <td>18%</td>
+  <td>26%</td>
+  <td>54%</td>
+  <td>15%</td>
+  <td>11%</td>
+  <td>20%</td>
+</tr>
+<tr>
+  <td>Oceania, Africa &amp; no answer (30)</td>
+  <td>30%</td>
+  <td>10%</td>
+  <td>60%</td>
+  <td>7%</td>
+  <td>10%</td>
+  <td>23%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Europe has the largest &quot;Other&quot; share (30%), in line with the linguistics-heavy &quot;Other venues&quot; group.</li>
+<li>Regions with fewer than 10 respondents (Oceania 6, Africa 2) are combined with <em>No answer</em> (22); the combined row looks like the overall sample.</li>
+</ul>
+<h1 id="chapter-3-demographics">Chapter 3. Demographics</h1>
+<p>Roles, supervision and gender are as expected for a research sample: supervision grows with experience, and the sample is 57% men and two-thirds non-native English speakers. All figures use the 325 kept respondents.</p>
+<h2 id="3-1-roles-supervision-and-hands-on-work-by-exper">3.1 Roles, supervision and hands-on work by experience</h2>
+<p>Supervision rises with experience while having a supervisor drops: 58% of respondents with 16+ years lead a group or are main supervisors, against 0% at 0–3 years. Roles (A7) can be combined, so the role bars do not add up to 100%; for the two supervisor roles, the solid part is respondents who have supervised for 3+ years (A8), the light hatched part less than 3 years.</p>
+<figure class="fig" id="fig-8"><button class="fig-btn" type="button" data-full="fig/A1_roles_supervision_handson.png" data-caption="Figure 8. Roles, supervision experience and hands-on work by years of research experience" aria-label="Enlarge figure 8: Roles, supervision experience and hands-on work by years of research experience"><img src="fig/A1_roles_supervision_handson.png" alt="Roles, supervision experience and hands-on work by years of research experience" loading="lazy"></button><figcaption><span class="fig-no">Figure 8</span> Roles, supervision experience and hands-on work by years of research experience <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<p class="table-cap" id="table-7"><span class="fig-no">Table 7</span> Roles, supervision and hands-on work by years of experience (A1, A7–A9)</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Experience (A1)</th>
+  <th>Lead / main supervisor (3+ yrs)</th>
+  <th>Co-supervise / mentor (3+ yrs)</th>
+  <th>Have a supervisor</th>
+  <th>Mostly or almost all hands-on (A9)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0–3 years (92)</td>
+  <td>0%</td>
+  <td>12% (0%)</td>
+  <td>91%</td>
+  <td>97%</td>
+</tr>
+<tr>
+  <td>4–6 years (79)</td>
+  <td>3% (1%)</td>
+  <td>28% (11%)</td>
+  <td>77%</td>
+  <td>86%</td>
+</tr>
+<tr>
+  <td>7–10 years (53)</td>
+  <td>23% (13%)</td>
+  <td>42% (11%)</td>
+  <td>43%</td>
+  <td>70%</td>
+</tr>
+<tr>
+  <td>11–15 years (41)</td>
+  <td>39% (37%)</td>
+  <td>44% (34%)</td>
+  <td>12%</td>
+  <td>39%</td>
+</tr>
+<tr>
+  <td>16+ years (60)</td>
+  <td>58% (57%)</td>
+  <td>25% (23%)</td>
+  <td>3%</td>
+  <td>38%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>7–10 years is the transition group: 42% co-supervise and 43% still have a supervisor; most of their supervising is recent.</li>
+<li>Experienced researchers stay hands-on: at 16+ years, 38% spend mostly or almost all of their research time on hands-on work.</li>
+<li>Consistency checks: nobody with 0–3 years reports 3+ years of supervising; 14 respondents who supervise no one chose &quot;half and half&quot; or more guiding (A9), mostly plausible (informal mentoring, industry teams).</li>
+</ul>
+<h2 id="3-2-gender-and-english-as-a-first-language">3.2 Gender and English as a first language</h2>
+<p>The sample is 57% men, 30% women and 5% non-binary; 66% did not grow up speaking English. <em>Prefer not to say</em> and blank answers are merged into one category (8% for gender, 2% for English).</p>
+<figure class="fig" id="fig-9"><button class="fig-btn" type="button" data-full="fig/B1_B2_demographics.png" data-caption="Figure 9. Gender and English as a first language" aria-label="Enlarge figure 9: Gender and English as a first language"><img src="fig/B1_B2_demographics.png" alt="Gender and English as a first language" loading="lazy"></button><figcaption><span class="fig-no">Figure 9</span> Gender and English as a first language <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<ul>
+<li>The large non-native share matches the geographic profile in chapter 2 (Europe and Asia make up 72% of the sample).</li>
+</ul>
+<p><strong>Gender by experience, venue and region.</strong> Counts and % of each row; <em>Not said</em> = <em>Prefer not to say</em> or no answer. <em>Women share</em> = women among women + men. Tests compare women and men only (chi-square).</p>
+<p class="table-cap" id="table-8"><span class="fig-no">Table 8</span> Gender (B1) by years of experience (A1)</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Experience</th>
+  <th>n</th>
+  <th>Woman</th>
+  <th>Man</th>
+  <th>Non-binary</th>
+  <th>Not said</th>
+  <th>Women share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0–3 years</td>
+  <td>92</td>
+  <td>31 (34%)</td>
+  <td>48 (52%)</td>
+  <td>6 (7%)</td>
+  <td>7 (8%)</td>
+  <td>39%</td>
+</tr>
+<tr>
+  <td>4–6 years</td>
+  <td>79</td>
+  <td>18 (23%)</td>
+  <td>52 (66%)</td>
+  <td>4 (5%)</td>
+  <td>5 (6%)</td>
+  <td>26%</td>
+</tr>
+<tr>
+  <td>7–10 years</td>
+  <td>53</td>
+  <td>13 (25%)</td>
+  <td>30 (57%)</td>
+  <td>1 (2%)</td>
+  <td>9 (17%)</td>
+  <td>30%</td>
+</tr>
+<tr>
+  <td>11–15 years</td>
+  <td>41</td>
+  <td>17 (41%)</td>
+  <td>18 (44%)</td>
+  <td>4 (10%)</td>
+  <td>2 (5%)</td>
+  <td>49%</td>
+</tr>
+<tr>
+  <td>16+ years</td>
+  <td>60</td>
+  <td>20 (33%)</td>
+  <td>37 (62%)</td>
+  <td>1 (2%)</td>
+  <td>2 (3%)</td>
+  <td>35%</td>
+</tr>
+<tr>
+  <td>All</td>
+  <td>325</td>
+  <td>99 (30%)</td>
+  <td>185 (57%)</td>
+  <td>16 (5%)</td>
+  <td>25 (8%)</td>
+  <td>35%</td>
+</tr>
+</tbody>
+</table></div>
+<p class="table-cap" id="table-9"><span class="fig-no">Table 9</span> Gender (B1) by main publication venue (A2)</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Venue</th>
+  <th>n</th>
+  <th>Woman</th>
+  <th>Man</th>
+  <th>Non-binary</th>
+  <th>Not said</th>
+  <th>Women share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>NLP venues</td>
+  <td>156</td>
+  <td>51 (33%)</td>
+  <td>85 (54%)</td>
+  <td>8 (5%)</td>
+  <td>12 (8%)</td>
+  <td>38%</td>
+</tr>
+<tr>
+  <td>ML and AI venues</td>
+  <td>47</td>
+  <td>12 (26%)</td>
+  <td>31 (66%)</td>
+  <td>1 (2%)</td>
+  <td>3 (6%)</td>
+  <td>28%</td>
+</tr>
+<tr>
+  <td>Both equally</td>
+  <td>46</td>
+  <td>9 (20%)</td>
+  <td>33 (72%)</td>
+  <td>3 (7%)</td>
+  <td>1 (2%)</td>
+  <td>21%</td>
+</tr>
+<tr>
+  <td>Other venues</td>
+  <td>71</td>
+  <td>24 (34%)</td>
+  <td>35 (49%)</td>
+  <td>3 (4%)</td>
+  <td>9 (13%)</td>
+  <td>41%</td>
+</tr>
+<tr>
+  <td>I don't publish</td>
+  <td>5</td>
+  <td>3</td>
+  <td>1</td>
+  <td>1</td>
+  <td>0</td>
+  <td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p class="table-cap" id="table-10"><span class="fig-no">Table 10</span> Gender (B1) by region (A6)</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Region</th>
+  <th>n</th>
+  <th>Woman</th>
+  <th>Man</th>
+  <th>Non-binary</th>
+  <th>Not said</th>
+  <th>Women share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Europe</strong></td>
+  <td>162</td>
+  <td>61 (38%)</td>
+  <td>79 (49%)</td>
+  <td>9 (6%)</td>
+  <td>13 (8%)</td>
+  <td><strong>44%</strong></td>
+</tr>
+<tr>
+  <td><strong>Asia</strong></td>
+  <td>72</td>
+  <td>14 (19%)</td>
+  <td>53 (74%)</td>
+  <td>2 (3%)</td>
+  <td>3 (4%)</td>
+  <td><strong>21%</strong></td>
+</tr>
+<tr>
+  <td>Americas</td>
+  <td>61</td>
+  <td>17 (28%)</td>
+  <td>36 (59%)</td>
+  <td>5 (8%)</td>
+  <td>3 (5%)</td>
+  <td>32%</td>
+</tr>
+<tr>
+  <td>Oceania</td>
+  <td>6</td>
+  <td>2</td>
+  <td>4</td>
+  <td>0</td>
+  <td>0</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>Africa</td>
+  <td>2</td>
+  <td>0</td>
+  <td>2</td>
+  <td>0</td>
+  <td>0</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>No answer</td>
+  <td>22</td>
+  <td>5 (23%)</td>
+  <td>11 (50%)</td>
+  <td>0</td>
+  <td>6 (27%)</td>
+  <td>31%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Region is the only clear difference.</strong> Women make up 44% of women and men in Europe, 32% in the Americas and 21% in Asia (Europe, Asia, Americas: p = 0.005; Europe vs Asia: Fisher p = 0.002).</li>
+<li><strong>Experience and venue differ less, and not significantly</strong> (p = 0.16 and p = 0.14). The 4–10 year groups and respondents publishing in ML/AI venues or in both have the fewest women. <em>Other venues</em> has the most <em>Not said</em> answers (13%).</li>
+<li><strong>Keep region in mind when comparing by gender.</strong> Asia is also the most AI-positive and permissive region (section 7.3, stance by region), so any gender difference in AI use or attitudes may partly reflect region.</li>
+</ul>
+<p><strong>English as a first language by experience, venue, region and gender.</strong> <em>Native</em> = English is one of the languages the respondent grew up speaking (B2). Counts and % of each row; <em>Not said</em> = <em>Prefer not to say</em> or no answer. <em>Native share</em> = native among native + non-native. Tests compare native and non-native only (chi-square).</p>
+<p class="table-cap" id="table-11"><span class="fig-no">Table 11</span> English as a first language (B2) by years of experience (A1)</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Experience</th>
+  <th>n</th>
+  <th>Native</th>
+  <th>Non-native</th>
+  <th>Not said</th>
+  <th>Native share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0–3 years</td>
+  <td>92</td>
+  <td>24 (26%)</td>
+  <td>67 (73%)</td>
+  <td>1 (1%)</td>
+  <td>26%</td>
+</tr>
+<tr>
+  <td>4–6 years</td>
+  <td>79</td>
+  <td>28 (35%)</td>
+  <td>49 (62%)</td>
+  <td>2 (3%)</td>
+  <td>36%</td>
+</tr>
+<tr>
+  <td>7–10 years</td>
+  <td>53</td>
+  <td>15 (28%)</td>
+  <td>34 (64%)</td>
+  <td>4 (8%)</td>
+  <td>31%</td>
+</tr>
+<tr>
+  <td>11–15 years</td>
+  <td>41</td>
+  <td>16 (39%)</td>
+  <td>25 (61%)</td>
+  <td>0</td>
+  <td>39%</td>
+</tr>
+<tr>
+  <td>16+ years</td>
+  <td>60</td>
+  <td>21 (35%)</td>
+  <td>38 (63%)</td>
+  <td>1 (2%)</td>
+  <td>36%</td>
+</tr>
+<tr>
+  <td>All</td>
+  <td>325</td>
+  <td>104 (32%)</td>
+  <td>213 (66%)</td>
+  <td>8 (2%)</td>
+  <td>33%</td>
+</tr>
+</tbody>
+</table></div>
+<p class="table-cap" id="table-12"><span class="fig-no">Table 12</span> English as a first language (B2) by main publication venue (A2)</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Venue</th>
+  <th>n</th>
+  <th>Native</th>
+  <th>Non-native</th>
+  <th>Not said</th>
+  <th>Native share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>NLP venues</td>
+  <td>156</td>
+  <td>47 (30%)</td>
+  <td>104 (67%)</td>
+  <td>5 (3%)</td>
+  <td>31%</td>
+</tr>
+<tr>
+  <td>ML and AI venues</td>
+  <td>47</td>
+  <td>9 (19%)</td>
+  <td>37 (79%)</td>
+  <td>1 (2%)</td>
+  <td>20%</td>
+</tr>
+<tr>
+  <td>Both equally</td>
+  <td>46</td>
+  <td>15 (33%)</td>
+  <td>30 (65%)</td>
+  <td>1 (2%)</td>
+  <td>33%</td>
+</tr>
+<tr>
+  <td>Other venues</td>
+  <td>71</td>
+  <td>30 (42%)</td>
+  <td>40 (56%)</td>
+  <td>1 (1%)</td>
+  <td>43%</td>
+</tr>
+<tr>
+  <td>I don't publish</td>
+  <td>5</td>
+  <td>3</td>
+  <td>2</td>
+  <td>0</td>
+  <td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p class="table-cap" id="table-13"><span class="fig-no">Table 13</span> English as a first language (B2) by region (A6)</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Region</th>
+  <th>n</th>
+  <th>Native</th>
+  <th>Non-native</th>
+  <th>Not said</th>
+  <th>Native share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Europe</td>
+  <td>162</td>
+  <td>30 (19%)</td>
+  <td>130 (80%)</td>
+  <td>2 (1%)</td>
+  <td>19%</td>
+</tr>
+<tr>
+  <td>Asia</td>
+  <td>72</td>
+  <td>11 (15%)</td>
+  <td>61 (85%)</td>
+  <td>0</td>
+  <td>15%</td>
+</tr>
+<tr>
+  <td><strong>Americas</strong></td>
+  <td>61</td>
+  <td>47 (77%)</td>
+  <td>12 (20%)</td>
+  <td>2 (3%)</td>
+  <td><strong>80%</strong></td>
+</tr>
+<tr>
+  <td>Oceania</td>
+  <td>6</td>
+  <td>4</td>
+  <td>2</td>
+  <td>0</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>Africa</td>
+  <td>2</td>
+  <td>1</td>
+  <td>1</td>
+  <td>0</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>No answer</td>
+  <td>22</td>
+  <td>11 (50%)</td>
+  <td>7 (32%)</td>
+  <td>4 (18%)</td>
+  <td>61%</td>
+</tr>
+</tbody>
+</table></div>
+<p class="table-cap" id="table-14"><span class="fig-no">Table 14</span> English as a first language (B2) by gender (B1)</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Gender</th>
+  <th>n</th>
+  <th>Native</th>
+  <th>Non-native</th>
+  <th>Not said</th>
+  <th>Native share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Woman</td>
+  <td>99</td>
+  <td>33 (33%)</td>
+  <td>66 (67%)</td>
+  <td>0</td>
+  <td>33%</td>
+</tr>
+<tr>
+  <td>Man</td>
+  <td>185</td>
+  <td>55 (30%)</td>
+  <td>127 (69%)</td>
+  <td>3 (2%)</td>
+  <td>30%</td>
+</tr>
+<tr>
+  <td>Non-binary</td>
+  <td>16</td>
+  <td>8 (50%)</td>
+  <td>7 (44%)</td>
+  <td>1 (6%)</td>
+  <td>53%</td>
+</tr>
+<tr>
+  <td>Not said</td>
+  <td>25</td>
+  <td>8 (32%)</td>
+  <td>13 (52%)</td>
+  <td>4 (16%)</td>
+  <td>38%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Native English is almost entirely a matter of region</strong> (Europe, Asia, Americas: p &lt; 0.001). 80% of respondents in the Americas are native speakers, against 19% in Europe and 15% in Asia. 46 of the 104 native speakers live in North America; in Europe, most native speakers are in Western and Northern Europe (28 of 30).</li>
+<li><strong>Venue differs only borderline</strong> (p = 0.07): respondents publishing in ML/AI venues are the least often native (20%), those in <em>Other venues</em> the most often (43%).</li>
+<li><strong>No difference by experience or gender</strong> (p = 0.53 and p = 0.69).</li>
+<li><strong>Read native vs non-native comparisons as partly regional.</strong> They largely contrast the Americas with Europe and Asia; this matters for the writing benefit by native English (section 6.7).</li>
+</ul>
+<h2 id="3-3-main-research-setting">3.3 Main research setting</h2>
+<p>Most respondents do their research at a university or academic institution (83%). The rest work at public research institutes outside universities (7%), in industry roles or industry research labs (6% together) or at non-profit research organisations (1%). Base: all 325 kept respondents (A4).</p>
+<figure class="fig" id="fig-10"><button class="fig-btn" type="button" data-full="fig/A4_research_setting.png" data-caption="Figure 10. Where respondents mainly do their research (A4)" aria-label="Enlarge figure 10: Where respondents mainly do their research (A4)"><img src="fig/A4_research_setting.png" alt="Where respondents mainly do their research (A4)" loading="lazy"></button><figcaption><span class="fig-no">Figure 10</span> Where respondents mainly do their research (A4) <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<ul>
+<li>The five <em>Other</em> answers all describe independent work: home, independently, unaffiliated, freelance researcher, independent researcher.</li>
+</ul>
+<h1 id="chapter-4-ai-use-tools-and-limits">Chapter 4. AI use, tools and limits</h1>
+<p>This chapter shows how often respondents use AI (C1), which tools they use and how they access them (C2, C3), and what limits their use (C4). All figures use the 325 kept respondents; C2 and C3 were shown only to AI users.</p>
+<h2 id="4-1-frequency-of-ai-use-by-experience">4.1 Frequency of AI use by experience</h2>
+<p>Two panels: AI tools in general (left) and AI agents (right). Each row is an experience group (A1), with <em>All respondents</em> on top. Bars are 100% stacked by frequency, from grey (<em>Never</em>) through light to dark blue (<em>Daily or more</em>); segments of 7% or more are labelled. To the right of each bar: the mean and median frequency score (0 = Never, 1 = Less than monthly, 2 = Monthly, 3 = Weekly, 4 = Daily or more).</p>
+<figure class="fig" id="fig-11"><button class="fig-btn" type="button" data-full="fig/A1_C1_ai_use_by_experience.png" data-caption="Figure 11. Frequency of AI use (C1) by years of research experience" aria-label="Enlarge figure 11: Frequency of AI use (C1) by years of research experience"><img src="fig/A1_C1_ai_use_by_experience.png" alt="Frequency of AI use (C1) by years of research experience" loading="lazy"></button><figcaption><span class="fig-no">Figure 11</span> Frequency of AI use (C1) by years of research experience <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<h2 id="4-2-tools-used-and-how-they-are-accessed">4.2 Tools used and how they are accessed</h2>
+<p>Two panels of horizontal bars: C2 types of AI tools used (left) and C3 access to the tools used most (right). Base: AI users, i.e. respondents whose C1 answer for <em>AI tools in general</em> is not <em>Never</em> (n = 275). Each bar shows the % of AI users choosing the option and the count; several answers were possible. <em>Other (free text)</em> is shown in grey. Both panels use the same x-scale.</p>
+<figure class="fig" id="fig-12"><button class="fig-btn" type="button" data-full="fig/C2_C3_overall.png" data-caption="Figure 12. AI tools used (C2) and access (C3), AI users" aria-label="Enlarge figure 12: AI tools used (C2) and access (C3), AI users"><img src="fig/C2_C3_overall.png" alt="AI tools used (C2) and access (C3), AI users" loading="lazy"></button><figcaption><span class="fig-no">Figure 12</span> AI tools used (C2) and access (C3), AI users <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<h2 id="4-3-top-3-tools-and-access-routes-by-experience">4.3 Top 3 tools and access routes by experience</h2>
+<p>Two rows: C2 tools (top) and C3 access (bottom). For each experience group, thin vertical bars show the three options chosen most often, as % of the AI users in that group. Each option keeps its colour and position in every group (legend on the right); a gap means the option is not in that group's top 3. In C3, <em>Paid — I pay myself</em> is placed first in each group.</p>
+<figure class="fig" id="fig-13"><button class="fig-btn" type="button" data-full="fig/C2_C3_top3_by_experience.png" data-caption="Figure 13. Top 3 tools (C2) and access routes (C3) by years of research experience" aria-label="Enlarge figure 13: Top 3 tools (C2) and access routes (C3) by years of research experience"><img src="fig/C2_C3_top3_by_experience.png" alt="Top 3 tools (C2) and access routes (C3) by years of research experience" loading="lazy"></button><figcaption><span class="fig-no">Figure 13</span> Top 3 tools (C2) and access routes (C3) by years of research experience <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<h2 id="4-4-limits-on-ai-use-ai-users">4.4 Limits on AI use — AI users</h2>
+<p>C4 answers of AI users (n = 275), as % of AI users; several answers possible. <em>More frequent choices</em>: the four most chosen options as bars, with % and count. <em>Much less frequent choices</em>: the remaining options listed with % and count.</p>
+<figure class="fig" id="fig-14"><button class="fig-btn" type="button" data-full="fig/C4_ai_users.png" data-caption="Figure 14. Limits on AI use (C4), AI users" aria-label="Enlarge figure 14: Limits on AI use (C4), AI users"><img src="fig/C4_ai_users.png" alt="Limits on AI use (C4), AI users" loading="lazy"></button><figcaption><span class="fig-no">Figure 14</span> Limits on AI use (C4), AI users <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<h2 id="4-5-limits-on-ai-use-by-experience-ai-users">4.5 Limits on AI use by experience — AI users</h2>
+<p>For each experience group, thin vertical bars show the three most chosen C4 options, as % of the AI users in that group, with fixed colours and positions per option and a legend. Below each group: the number of <em>Other</em> answers and their themes, with the number of respondents mentioning each theme. Themes were coded by hand from the free text; one answer can carry several themes.</p>
+<figure class="fig" id="fig-15"><button class="fig-btn" type="button" data-full="fig/C4_ai_users_top3_by_experience.png" data-caption="Figure 15. Top 3 limits on AI use (C4) by years of research experience, AI users" aria-label="Enlarge figure 15: Top 3 limits on AI use (C4) by years of research experience, AI users"><img src="fig/C4_ai_users_top3_by_experience.png" alt="Top 3 limits on AI use (C4) by years of research experience, AI users" loading="lazy"></button><figcaption><span class="fig-no">Figure 15</span> Top 3 limits on AI use (C4) by years of research experience, AI users <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<h2 id="4-6-limits-on-ai-use-non-users">4.6 Limits on AI use — non-users</h2>
+<p>C4 answers of respondents who never use AI tools in research (C1 = <em>Never</em>, n = 50), in the same layout as 4.4: the four most chosen options as bars (<em>Other (free text)</em> in grey) and the remaining options as a list. On the right: themes coded from the 24 <em>Other</em> answers, with the number of respondents mentioning each.</p>
+<figure class="fig" id="fig-16"><button class="fig-btn" type="button" data-full="fig/C4_non_users.png" data-caption="Figure 16. Limits on AI use (C4), non-users" aria-label="Enlarge figure 16: Limits on AI use (C4), non-users"><img src="fig/C4_non_users.png" alt="Limits on AI use (C4), non-users" loading="lazy"></button><figcaption><span class="fig-no">Figure 16</span> Limits on AI use (C4), non-users <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<h1 id="chapter-5-how-much-of-the-work-ai-does-section-d">Chapter 5. How much of the work AI does (section D)</h1>
+<p>Section D asks, for 21 research tasks grouped into seven stages (D1–D7), how much of the work AI does: <em>No AI</em>, <em>A little</em>, <em>Some parts</em>, <em>Large parts</em>, <em>Most of it</em> or <em>All of it</em>. It was shown only to AI users (C1 <em>AI tools in general</em> is not <em>Never</em>, n = 275). Percentages and means use the respondents who answered each task. For means, the answers are scored 0 = No AI, 1 = A little, 2 = Some parts, 3 = Large parts, 4 = Most of it, 5 = All of it.</p>
+<h2 id="5-1-all-respondents">5.1 All respondents</h2>
+<p>One 100% stacked bar per task, grouped by stage. <em>No AI</em> is grey and the other answers run from light to dark blue. Segments of 8% or more are labelled with their %. The mean score for each task is on the right.</p>
+<figure class="fig" id="fig-17"><button class="fig-btn" type="button" data-full="fig/D_all_tasks_overview.png" data-caption="Figure 17. Share of the work AI does per task (D1–D7), all respondents shown section D" aria-label="Enlarge figure 17: Share of the work AI does per task (D1–D7), all respondents shown section D"><img src="fig/D_all_tasks_overview.png" alt="Share of the work AI does per task (D1–D7), all respondents shown section D" loading="lazy"></button><figcaption><span class="fig-no">Figure 17</span> Share of the work AI does per task (D1–D7), all respondents shown section D <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<h2 id="5-2-by-years-of-experience">5.2 By years of experience</h2>
+<p>Mean score per task for three experience groups (A1): 0–6 years (0–3 and 4–6 combined, n = 157), 7–10 years (n = 45) and 11+ years (11–15 and 16+ combined, n = 73). Darker dots are more experienced groups. The grey line spans the lowest and highest group mean for each task. The axis ends at 4 because no group mean reaches 4.</p>
+<figure class="fig" id="fig-18"><button class="fig-btn" type="button" data-full="fig/D_tasks_by_experience.png" data-caption="Figure 18. Mean share of the work AI does per task, by years of research experience" aria-label="Enlarge figure 18: Mean share of the work AI does per task, by years of research experience"><img src="fig/D_tasks_by_experience.png" alt="Mean share of the work AI does per task, by years of research experience" loading="lazy"></button><figcaption><span class="fig-no">Figure 18</span> Mean share of the work AI does per task, by years of research experience <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<h2 id="5-3-four-profile-groups">5.3 Four profile groups</h2>
+<p>Respondents are split by experience and by how often they use AI tools in general (C1):</p>
+<ul>
+<li><strong>Young</strong>: 0–6 years of research experience. <strong>Experienced</strong>: 11+ years. Respondents with 7–10 years (n = 53) are not part of these groups.</li>
+<li><strong>AI-positive</strong>: AI tools in general weekly or daily. <strong>AI-negative</strong>: monthly, less than monthly or never.</li>
+</ul>
+<p>Each cell shows the number of respondents, their share of the 325 kept respondents and how many of them answered section D. Section D was not shown to respondents who never use AI tools, so only part of each AI-negative group has D answers.</p>
+<figure class="fig" id="fig-19"><button class="fig-btn" type="button" data-full="fig/D_profile_groups_matrix.png" data-caption="Figure 19. Four profile groups: experience × AI use, with counts" aria-label="Enlarge figure 19: Four profile groups: experience × AI use, with counts"><img src="fig/D_profile_groups_matrix.png" alt="Four profile groups: experience × AI use, with counts" loading="lazy"></button><figcaption><span class="fig-no">Figure 19</span> Four profile groups: experience × AI use, with counts <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<h2 id="5-4-section-d-for-the-four-profile-groups">5.4 Section D for the four profile groups</h2>
+<p>Mean score per task for each profile group, in the same layout as 5.2. Blue circles are young respondents and orange diamonds are experienced respondents. Filled markers are AI-positive, hollow markers are AI-negative. The AI-negative groups have only 13 (young) and 19 (experienced) respondents with D answers.</p>
+<figure class="fig" id="fig-20"><button class="fig-btn" type="button" data-full="fig/D_tasks_by_profile_group.png" data-caption="Figure 20. Mean share of the work AI does per task, four profile groups" aria-label="Enlarge figure 20: Mean share of the work AI does per task, four profile groups"><img src="fig/D_tasks_by_profile_group.png" alt="Mean share of the work AI does per task, four profile groups" loading="lazy"></button><figcaption><span class="fig-no">Figure 20</span> Mean share of the work AI does per task, four profile groups <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<h2 id="5-5-other-research-tasks-free-text">5.5 Other research tasks (free text)</h2>
+<p>20 of the 275 respondents shown section D answered <em>What other research tasks do you use AI for that were not listed above?</em> No important new uses were mentioned.</p>
+<h2 id="5-6-ai-use-per-research-stage-and-what-is-new-si">5.6 AI use per research stage and what is new since 2026 (E1)</h2>
+<p>E1 asks for which research stages respondents started using AI only since 2026. Its seven options are the seven D stages (D1–D7), and it was shown to the same 275 respondents as section D.</p>
+<ul>
+<li><strong>AI use per stage (D):</strong> all answers to the stage's tasks pooled, <em>N/A</em> left out. Same colours and scoring as 5.1.</li>
+<li><strong>New since 2026 (E1):</strong> of the respondents who use AI for the stage (at least <em>A little</em> on one of its tasks in D), the % who ticked the stage in E1, with the count (<em>xx of xx</em>). Respondents with only <em>No AI</em> or <em>N/A</em> for a stage are not in that stage's base.</li>
+</ul>
+<figure class="fig" id="fig-21"><button class="fig-btn" type="button" data-full="fig/E1_D_stages_overview.png" data-caption="Figure 21. AI use per research stage (D) and the share new since 2026 (E1), all respondents shown section D" aria-label="Enlarge figure 21: AI use per research stage (D) and the share new since 2026 (E1), all respondents shown section D"><img src="fig/E1_D_stages_overview.png" alt="AI use per research stage (D) and the share new since 2026 (E1), all respondents shown section D" loading="lazy"></button><figcaption><span class="fig-no">Figure 21</span> AI use per research stage (D) and the share new since 2026 (E1), all respondents shown section D <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<h2 id="5-7-ai-use-per-stage-and-what-is-new-since-2026-">5.7 AI use per stage and what is new since 2026, by experience</h2>
+<p>The same two measures for three experience groups (11+, 7–10 and 0–6 years). Left: the mean D score per stage for each group, with the value next to each dot; the grey line spans the lowest and highest group mean. Right: a table with one column per experience group showing the % new since 2026 and the count. Shading: 33–38% light, 39–44% medium, 45–50% dark orange; values below 33% are not shaded. The bottom row shows the % of each group who ticked <em>None of them: I already used AI for all of them before 2026</em> (base: everyone in the group shown section E).</p>
+<figure class="fig" id="fig-22"><button class="fig-btn" type="button" data-full="fig/E1_D_stages_by_experience.png" data-caption="Figure 22. AI use per research stage and the share new since 2026, by years of research experience" aria-label="Enlarge figure 22: AI use per research stage and the share new since 2026, by years of research experience"><img src="fig/E1_D_stages_by_experience.png" alt="AI use per research stage and the share new since 2026, by years of research experience" loading="lazy"></button><figcaption><span class="fig-no">Figure 22</span> AI use per research stage and the share new since 2026, by years of research experience <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<h2 id="5-8-who-does-each-research-stage-better-research">5.8 Who does each research stage better: researcher or AI? (E2)</h2>
+<p>E2 asks, for each of the seven research stages, who currently does the task better: a competent researcher in the respondent's field or AI. It was shown to all 325 respondents, including those who never use AI tools.</p>
+<p>Each bar shows the five ratings as 100%, from <em>Researcher much better</em> (dark blue) through <em>Equally</em> (grey) to <em>AI much better</em> (dark red). <em>Don't know</em> is left out of the bars and the mean. To the right of each bar:</p>
+<ul>
+<li><strong>mean</strong>: −2 = Researcher much better, −1 = Researcher somewhat better, 0 = Equally, +1 = AI somewhat better, +2 = AI much better. A negative mean means the researcher is rated better on average.</li>
+<li><strong>Don't know</strong>: % of everyone in the group, with the count.</li>
+</ul>
+<p>Use the tabs to switch between all respondents, AI users (C1 <em>AI tools in general</em> is not <em>Never</em>, n = 275) and non-users (C1 = <em>Never</em>, n = 50).</p>
+<figure class="fig fig-tabs" id="fig-23"><div class="tabs" role="tablist" aria-label="Figure 23: choose group"><button type="button" role="tab" id="fig-23-tab-0" aria-selected="true" aria-controls="fig-23-panel-0" tabindex="0">All respondents (n = 325)</button><button type="button" role="tab" id="fig-23-tab-1" aria-selected="false" aria-controls="fig-23-panel-1" tabindex="-1">AI users (n = 275)</button><button type="button" role="tab" id="fig-23-tab-2" aria-selected="false" aria-controls="fig-23-panel-2" tabindex="-1">Non-users (n = 50)</button></div><div role="tabpanel" id="fig-23-panel-0" aria-labelledby="fig-23-tab-0"><button class="fig-btn" type="button" data-full="fig/E2_all.png" data-caption="Figure 23. Who currently does each research stage better: a competent researcher or AI (E2) — All respondents (n = 325)" aria-label="Enlarge figure 23: Who currently does each research stage better: a competent researcher or AI (E2) — All respondents (n = 325)"><img src="fig/E2_all.png" alt="Who currently does each research stage better: a competent researcher or AI (E2) — All respondents (n = 325)" loading="lazy"></button></div><div role="tabpanel" id="fig-23-panel-1" aria-labelledby="fig-23-tab-1" hidden><button class="fig-btn" type="button" data-full="fig/E2_users.png" data-caption="Figure 23. Who currently does each research stage better: a competent researcher or AI (E2) — AI users (n = 275)" aria-label="Enlarge figure 23: Who currently does each research stage better: a competent researcher or AI (E2) — AI users (n = 275)"><img src="fig/E2_users.png" alt="Who currently does each research stage better: a competent researcher or AI (E2) — AI users (n = 275)" loading="lazy"></button></div><div role="tabpanel" id="fig-23-panel-2" aria-labelledby="fig-23-tab-2" hidden><button class="fig-btn" type="button" data-full="fig/E2_non_users.png" data-caption="Figure 23. Who currently does each research stage better: a competent researcher or AI (E2) — Non-users (n = 50)" aria-label="Enlarge figure 23: Who currently does each research stage better: a competent researcher or AI (E2) — Non-users (n = 50)"><img src="fig/E2_non_users.png" alt="Who currently does each research stage better: a competent researcher or AI (E2) — Non-users (n = 50)" loading="lazy"></button></div><figcaption><span class="fig-no">Figure 23</span> Who currently does each research stage better: a competent researcher or AI (E2) <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<h2 id="5-9-researcher-or-ai-by-experience-e2">5.9 Researcher or AI, by experience (E2)</h2>
+<p>The same bars and columns for three experience groups: 0–6 years (A1 0–3 and 4–6), 7–10 years, and 11+ years (A1 11–15 and 16+). For each stage there is one bar per group; n per group is shown next to the label. Use the tabs to switch between all respondents and AI users only.</p>
+<figure class="fig fig-tabs" id="fig-24"><div class="tabs" role="tablist" aria-label="Figure 24: choose group"><button type="button" role="tab" id="fig-24-tab-0" aria-selected="true" aria-controls="fig-24-panel-0" tabindex="0">All respondents</button><button type="button" role="tab" id="fig-24-tab-1" aria-selected="false" aria-controls="fig-24-panel-1" tabindex="-1">AI users only</button></div><div role="tabpanel" id="fig-24-panel-0" aria-labelledby="fig-24-tab-0"><button class="fig-btn" type="button" data-full="fig/E2_by_experience_3.png" data-caption="Figure 24. Who does each research stage better (E2), by years of research experience — All respondents" aria-label="Enlarge figure 24: Who does each research stage better (E2), by years of research experience — All respondents"><img src="fig/E2_by_experience_3.png" alt="Who does each research stage better (E2), by years of research experience — All respondents" loading="lazy"></button></div><div role="tabpanel" id="fig-24-panel-1" aria-labelledby="fig-24-tab-1" hidden><button class="fig-btn" type="button" data-full="fig/E2_users_by_experience_3.png" data-caption="Figure 24. Who does each research stage better (E2), by years of research experience — AI users only" aria-label="Enlarge figure 24: Who does each research stage better (E2), by years of research experience — AI users only"><img src="fig/E2_users_by_experience_3.png" alt="Who does each research stage better (E2), by years of research experience — AI users only" loading="lazy"></button></div><figcaption><span class="fig-no">Figure 24</span> Who does each research stage better (E2), by years of research experience <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<h2 id="5-10-how-much-ai-does-vs-who-does-it-better-d-an">5.10 How much AI does vs who does it better (D and E2, AI users)</h2>
+<p>AI users let AI do more in the stages where they rate AI closer to a competent researcher. Across the seven stages, the order of the D means and the E2 means is almost the same (Spearman ρ = 0.89 across stages, exact two-sided permutation p = 0.012). Within each stage, respondents who delegate more also rate AI higher (ρ = 0.45–0.72). Base: AI users (n = 275) with both a D score and an E2 rating for the stage.</p>
+<figure class="fig" id="fig-25"><button class="fig-btn" type="button" data-full="fig/D_vs_E2_stage_means.png" data-caption="Figure 25. Mean share of the work AI does (D, top) and mean rating of who does the stage better (E2, bottom), AI users" aria-label="Enlarge figure 25: Mean share of the work AI does (D, top) and mean rating of who does the stage better (E2, bottom), AI users"><img src="fig/D_vs_E2_stage_means.png" alt="Mean share of the work AI does (D, top) and mean rating of who does the stage better (E2, bottom), AI users" loading="lazy"></button><figcaption><span class="fig-no">Figure 25</span> Mean share of the work AI does (D, top) and mean rating of who does the stage better (E2, bottom), AI users <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<ul>
+<li><strong>D score</strong> per respondent and stage: the mean of their answers to the stage's tasks (0 = No AI … 5 = All of it; <em>N/A</em> left out). <strong>E2</strong> score: −2 = Researcher much better … +2 = AI much better; <em>Don't know</em> left out.</li>
+<li><strong>Delegates a lot, rates the researcher better:</strong> D score 3 or more (<em>Large parts</em> or more on average) and E2 = <em>Researcher much</em> or <em>somewhat better</em>.</li>
+<li><strong>Delegates little, rates AI better:</strong> D score 1 or less (<em>A little</em> or less) and E2 = <em>AI somewhat</em> or <em>much better</em>.</li>
+<li><strong>ρ:</strong> Spearman rank correlation between the D score and the E2 rating within the stage. 95% CI from 2,000 bootstrap resamples of respondents. All seven correlations stay significant after Holm correction for seven tests (p &lt; 0.001).</li>
+</ul>
+<p class="table-cap" id="table-15"><span class="fig-no">Table 15</span> Work done by AI (D) and who does the stage better (E2), per research stage, AI users</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Stage</th>
+  <th>D mean</th>
+  <th>E2 mean</th>
+  <th>n</th>
+  <th>ρ (95% CI)</th>
+  <th>Delegates a lot, rates researcher better</th>
+  <th>Delegates little, rates AI better</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Conceptualization</td>
+  <td>1.3</td>
+  <td>−1.5</td>
+  <td>263</td>
+  <td>0.45 (0.35–0.55)</td>
+  <td>17 of 23 (74%)</td>
+  <td>1 of 124 (1%)</td>
+</tr>
+<tr>
+  <td>Literature and knowledge acquisition</td>
+  <td>1.9</td>
+  <td>−0.1</td>
+  <td>265</td>
+  <td>0.68 (0.59–0.74)</td>
+  <td>9 of 72 (12%)</td>
+  <td>4 of 73 (5%)</td>
+</tr>
+<tr>
+  <td>Design</td>
+  <td>1.4</td>
+  <td>−1.0</td>
+  <td>262</td>
+  <td>0.58 (0.48–0.67)</td>
+  <td>14 of 38 (37%)</td>
+  <td>3 of 118 (3%)</td>
+</tr>
+<tr>
+  <td>Data collection and experimentation</td>
+  <td>2.1</td>
+  <td>−0.3</td>
+  <td>259</td>
+  <td>0.72 (0.65–0.78)</td>
+  <td>9 of 85 (11%)</td>
+  <td>2 of 76 (3%)</td>
+</tr>
+<tr>
+  <td>Data analysis and interpretation</td>
+  <td>2.1</td>
+  <td>−0.5</td>
+  <td>263</td>
+  <td>0.57 (0.48–0.66)</td>
+  <td>29 of 87 (33%)</td>
+  <td>2 of 73 (3%)</td>
+</tr>
+<tr>
+  <td>Writing and dissemination</td>
+  <td>1.5</td>
+  <td>−0.8</td>
+  <td>265</td>
+  <td>0.48 (0.38–0.58)</td>
+  <td>18 of 38 (47%)</td>
+  <td>5 of 114 (4%)</td>
+</tr>
+<tr>
+  <td>Funding and administration</td>
+  <td>1.6</td>
+  <td>−0.5</td>
+  <td>166</td>
+  <td>0.61 (0.49–0.71)</td>
+  <td>10 of 44 (23%)</td>
+  <td>6 of 72 (8%)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>The mismatch runs one way.</strong> Handing a stage over to AI while rating the researcher better is common; rating AI better while hardly using it is rare (1–6 respondents per stage). People seem to delegate for speed or convenience, not because they think AI does the stage better.</li>
+<li><strong>Most striking in conceptualization and writing:</strong> 17 of the 23 heavy delegators in conceptualization and 18 of the 38 in writing still rate the researcher better.</li>
+<li><strong>Data analysis has the most such respondents (29).</strong> It is one of the two stages AI users delegate most (D mean 2.1), yet the researcher is still rated better on average (−0.5).</li>
+<li>The link is strongest where AI is rated close to the researcher (data collection, literature) and weakest for conceptualization and writing.</li>
+</ul>
+<h2 id="5-11-how-often-ai-is-used-vs-how-much-of-the-wor">5.11 How often AI is used vs how much of the work it does (C1 and D)</h2>
+<p>Respondents who use AI more often also let it do more of their work. The tables compare how often respondents use <strong>AI tools in general</strong> and <strong>AI agents</strong> (C1) with the D score for the share of the work AI does. Base: the 275 AI users who saw section D; 66 of them never use agents and are kept with their own D answers. Blank D answers are left out, not counted as <em>No AI</em>. Spearman ρ; all correlations in the first two columns are significant at p &lt; 0.001.</p>
+<p class="table-cap" id="table-16"><span class="fig-no">Table 16</span> Mean D score (all 21 tasks; 0 = No AI … 5 = All of it) by frequency of use (C1)</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Frequency of use</th>
+  <th>AI tools: n</th>
+  <th>AI tools: mean D</th>
+  <th>AI agents: n</th>
+  <th>AI agents: mean D</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Never</td>
+  <td>—</td>
+  <td>—</td>
+  <td>66</td>
+  <td>0.7</td>
+</tr>
+<tr>
+  <td>Less than monthly</td>
+  <td>23</td>
+  <td>0.2</td>
+  <td>20</td>
+  <td>1.3</td>
+</tr>
+<tr>
+  <td>Monthly</td>
+  <td>16</td>
+  <td>0.3</td>
+  <td>20</td>
+  <td>1.2</td>
+</tr>
+<tr>
+  <td>Weekly</td>
+  <td>44</td>
+  <td>1.0</td>
+  <td>56</td>
+  <td>1.6</td>
+</tr>
+<tr>
+  <td>Daily or more</td>
+  <td>192</td>
+  <td>2.1</td>
+  <td>113</td>
+  <td>2.4</td>
+</tr>
+</tbody>
+</table></div>
+<p class="table-cap" id="table-17"><span class="fig-no">Table 17</span> Correlation of frequency of use (C1) with the share of the work AI does (D), per stage; partial = with the other C1 item held constant</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>D</th>
+  <th>AI tools ρ</th>
+  <th>AI agents ρ</th>
+  <th>AI tools, partial</th>
+  <th>AI agents, partial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Mean of all 21 tasks</strong></td>
+  <td><strong>0.71</strong></td>
+  <td><strong>0.68</strong></td>
+  <td><strong>0.50</strong></td>
+  <td><strong>0.43</strong></td>
+</tr>
+<tr>
+  <td>D1 Conceptualization</td>
+  <td>0.67</td>
+  <td>0.59</td>
+  <td>0.47</td>
+  <td>0.29</td>
+</tr>
+<tr>
+  <td>D2 Literature</td>
+  <td>0.61</td>
+  <td>0.64</td>
+  <td>0.35</td>
+  <td>0.41</td>
+</tr>
+<tr>
+  <td>D3 Study design</td>
+  <td>0.58</td>
+  <td>0.51</td>
+  <td>0.39</td>
+  <td>0.23</td>
+</tr>
+<tr>
+  <td>D4 Data collection and experiments</td>
+  <td>0.65</td>
+  <td><strong>0.71</strong></td>
+  <td>0.36</td>
+  <td><strong>0.52</strong></td>
+</tr>
+<tr>
+  <td>D5 Analysis</td>
+  <td>0.61</td>
+  <td>0.63</td>
+  <td>0.35</td>
+  <td>0.40</td>
+</tr>
+<tr>
+  <td>D6 Writing and dissemination</td>
+  <td><strong>0.68</strong></td>
+  <td>0.58</td>
+  <td><strong>0.51</strong></td>
+  <td>0.26</td>
+</tr>
+<tr>
+  <td>D7 Funding and administration</td>
+  <td>0.54</td>
+  <td>0.51</td>
+  <td>0.32</td>
+  <td>0.23</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Both kinds of use go with AI doing more of the work</strong>, at every stage and for every one of the 21 tasks (ρ between 0.41 and 0.69 for single tasks; all significant after Holm correction over the 21 tasks). Daily AI users report a mean D of 2.1, between <em>Some parts</em> and <em>Large parts</em>; those who use AI less than monthly report 0.2.</li>
+<li><strong>Strongest single tasks.</strong> AI tools: discussing or critiquing ideas (0.65), critiquing own drafts (0.62), writing code (0.61). AI agents: running experiments (0.69), analyzing results (0.62), writing code (0.61), reading or summarizing literature (0.61). The weakest link for AI tools is data collection (0.41); for agents, grant proposals (0.40).</li>
+</ul>
+<p><strong>What each kind of use adds on its own.</strong> People who use agents often also use AI tools often (ρ = 0.63), so the two correlations overlap. The partial correlations hold one item constant and show what the other adds. They compare, for example, people who use AI tools equally often and ask whether those who also use agents more let AI do more.</p>
+<ul>
+<li><strong>Agent use adds most for hands-on technical work:</strong> running experiments (partial 0.52), reading literature (0.40), analyzing results (0.40), writing code (0.38) and data collection (0.34).</li>
+<li><strong>General AI use adds most for thinking and writing:</strong> writing and dissemination overall (0.51), critiquing own drafts (0.48), conceptualization (0.47), discussing ideas (0.45), rebuttals (0.42) and editing (0.42).</li>
+<li><strong>Some agent links disappear once general use is held constant:</strong> critiquing own drafts, rebuttals and grant proposals (partial 0.11–0.12, not significant after Holm correction). For these tasks, people who use agents more do let AI do more, but only because they use AI more in general; agents add nothing of their own there. All links for AI tools stay significant once agent use is held constant.</li>
+</ul>
+<h1 id="chapter-6-effects-of-ai-benefits-and-concerns-se">Chapter 6. Effects of AI, benefits and concerns (section F)</h1>
+<p>Section F was shown to all 325 respondents, AI users and non-users. F1 and F2 ask whether AI is making things better or worse; F3 asks why (free text); F4–F7 ask for the main benefits and concerns and whether respondents have felt them in their own work; F8 and F9 ask for estimates of AI use in the field. Non-users are respondents whose C1 answer for <em>AI tools in general</em> is <em>Never</em> (n = 50).</p>
+<h2 id="6-1-how-ai-is-affecting-productivity-and-quality">6.1 How AI is affecting productivity and quality (F1)</h2>
+<p>Respondents see a gain for themselves and a loss for their field. 70% say AI improves their own productivity and 49% the quality of their own research, but 72% say the quality of research in their field is getting worse. The bars show the five ratings as 100%, from <em>Much worse</em> (dark red) through <em>No change</em> (grey) to <em>Much better</em> (dark blue); <em>Don't know</em> is left out of the bars, mean and median, and shown as text on the right. Score: −2 = Much worse … +2 = Much better.</p>
+<figure class="fig fig-tabs" id="fig-26"><div class="tabs" role="tablist" aria-label="Figure 26: choose group"><button type="button" role="tab" id="fig-26-tab-0" aria-selected="true" aria-controls="fig-26-panel-0" tabindex="0">All respondents</button><button type="button" role="tab" id="fig-26-tab-1" aria-selected="false" aria-controls="fig-26-panel-1" tabindex="-1">By experience</button></div><div role="tabpanel" id="fig-26-panel-0" aria-labelledby="fig-26-tab-0"><button class="fig-btn" type="button" data-full="fig/F1_overall.png" data-caption="Figure 26. How AI is affecting productivity and quality (F1) — All respondents" aria-label="Enlarge figure 26: How AI is affecting productivity and quality (F1) — All respondents"><img src="fig/F1_overall.png" alt="How AI is affecting productivity and quality (F1) — All respondents" loading="lazy"></button></div><div role="tabpanel" id="fig-26-panel-1" aria-labelledby="fig-26-tab-1" hidden><button class="fig-btn" type="button" data-full="fig/F1_by_experience.png" data-caption="Figure 26. How AI is affecting productivity and quality (F1) — By experience" aria-label="Enlarge figure 26: How AI is affecting productivity and quality (F1) — By experience"><img src="fig/F1_by_experience.png" alt="How AI is affecting productivity and quality (F1) — By experience" loading="lazy"></button></div><figcaption><span class="fig-no">Figure 26</span> How AI is affecting productivity and quality (F1) <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<p class="table-cap" id="table-18"><span class="fig-no">Table 18</span> F1 mean scores by experience and AI use (−2 = Much worse … +2 = Much better)</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>F1: how AI is affecting…</th>
+  <th>Mean, all</th>
+  <th>0–6</th>
+  <th>7–10</th>
+  <th>11+</th>
+  <th>AI users</th>
+  <th>Non-users</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>My own productivity</td>
+  <td>+0.9</td>
+  <td>+1.2</td>
+  <td>+0.9</td>
+  <td>+0.5</td>
+  <td>+1.1</td>
+  <td>−0.4</td>
+</tr>
+<tr>
+  <td>The quality of my own research</td>
+  <td>+0.5</td>
+  <td>+0.5</td>
+  <td>+0.5</td>
+  <td>+0.4</td>
+  <td>+0.6</td>
+  <td>−0.3</td>
+</tr>
+<tr>
+  <td>The quality of research in my field</td>
+  <td>−0.8</td>
+  <td>−0.8</td>
+  <td>−0.9</td>
+  <td>−0.8</td>
+  <td>−0.7</td>
+  <td>−1.7</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Personal gain, collective loss:</strong> 110 of the 270 respondents who rated both (41%) say AI makes their own productivity better and the quality of research in their field worse.</li>
+<li><strong>The productivity gain shrinks with experience</strong> (83% better at 0–6 years, 49% at 11+), but the verdict on the field is the same in every experience group (71–72% worse).</li>
+<li><strong>Non-users are negative on everything:</strong> 98% say research in the field is getting worse, and none says their own research is getting better.</li>
+</ul>
+<h2 id="6-2-who-ai-helps-and-who-it-hurts-f2">6.2 Who AI helps and who it hurts (F2)</h2>
+<p>Respondents think AI hurts students and early-career researchers (mean −0.8, 73% worse) and the field as a whole (−0.8), is mixed for researchers with fewer resources (−0.3) and neutral for senior researchers (+0.1). Same bars and score as 6.1.</p>
+<figure class="fig fig-tabs" id="fig-27"><div class="tabs" role="tablist" aria-label="Figure 27: choose group"><button type="button" role="tab" id="fig-27-tab-0" aria-selected="true" aria-controls="fig-27-panel-0" tabindex="0">All respondents</button><button type="button" role="tab" id="fig-27-tab-1" aria-selected="false" aria-controls="fig-27-panel-1" tabindex="-1">By experience</button></div><div role="tabpanel" id="fig-27-panel-0" aria-labelledby="fig-27-tab-0"><button class="fig-btn" type="button" data-full="fig/F2_overall.png" data-caption="Figure 27. Is AI making things better or worse for… (F2) — All respondents" aria-label="Enlarge figure 27: Is AI making things better or worse for… (F2) — All respondents"><img src="fig/F2_overall.png" alt="Is AI making things better or worse for… (F2) — All respondents" loading="lazy"></button></div><div role="tabpanel" id="fig-27-panel-1" aria-labelledby="fig-27-tab-1" hidden><button class="fig-btn" type="button" data-full="fig/F2_by_experience.png" data-caption="Figure 27. Is AI making things better or worse for… (F2) — By experience" aria-label="Enlarge figure 27: Is AI making things better or worse for… (F2) — By experience"><img src="fig/F2_by_experience.png" alt="Is AI making things better or worse for… (F2) — By experience" loading="lazy"></button></div><figcaption><span class="fig-no">Figure 27</span> Is AI making things better or worse for… (F2) <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<p class="table-cap" id="table-19"><span class="fig-no">Table 19</span> F2 mean scores by experience and AI use (−2 = Much worse … +2 = Much better)</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>F2: better or worse for…</th>
+  <th>Mean, all</th>
+  <th>0–6</th>
+  <th>7–10</th>
+  <th>11+</th>
+  <th>AI users</th>
+  <th>Non-users</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Students and early-career researchers</td>
+  <td>−0.8</td>
+  <td>−0.6</td>
+  <td>−1.1</td>
+  <td>−1.1</td>
+  <td>−0.6</td>
+  <td>−1.9</td>
+</tr>
+<tr>
+  <td>Senior researchers</td>
+  <td>+0.1</td>
+  <td>+0.3</td>
+  <td>−0.1</td>
+  <td>−0.3</td>
+  <td>+0.3</td>
+  <td>−1.4</td>
+</tr>
+<tr>
+  <td>Researchers with fewer resources</td>
+  <td>−0.3</td>
+  <td>−0.1</td>
+  <td>−0.5</td>
+  <td>−0.6</td>
+  <td>−0.1</td>
+  <td>−1.7</td>
+</tr>
+<tr>
+  <td>My field as a whole</td>
+  <td>−0.8</td>
+  <td>−0.6</td>
+  <td>−1.0</td>
+  <td>−0.9</td>
+  <td>−0.6</td>
+  <td>−1.7</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>The two ends of the career see seniors differently.</strong> Respondents with 0–6 years think AI helps senior researchers (+0.3, 57% better); respondents with 11+ years, mostly seniors themselves, think it hurts them (−0.3, 53% worse).</li>
+<li><strong>Experienced respondents are more worried about juniors than juniors are:</strong> 81% of 11+ respondents say AI makes things worse for students and early-career researchers, against 68% of 0–6 respondents.</li>
+<li><strong>Fewer resources has the most <em>Don't know</em> answers</strong> (19%), and AI users are split almost evenly on it (46% better, 45% worse).</li>
+</ul>
+<h2 id="6-3-why-respondents-see-it-this-way-f3-free-text">6.3 Why respondents see it this way (F3, free text)</h2>
+<p>161 of the 325 respondents (50%) explained their F1 and F2 answers: 84 of 171 with 0–6 years (49%), 24 of 53 with 7–10 (45%) and 53 of 101 with 11+ (52%). Answers average 367 characters (median 243); 11 are in Chinese. Every answer was coded by hand into 21 themes, and passages were marked as negative or positive.</p>
+<p><strong>Tone:</strong> 63% of the answers are negative only, 26% mixed, 6% positive only and 4% neither (only &quot;it depends&quot; or comments on the survey). 70% of 11+ answers are negative only, against 58% of 0–6 answers.</p>
+<p class="table-cap" id="table-20"><span class="fig-no">Table 20</span> Most frequent themes in the F3 answers (mentioned in at least 10%)</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Theme (share of the 161 answers)</th>
+  <th>Answers</th>
+  <th>%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Flood of low-quality AI-generated work</td>
+  <td>76</td>
+  <td>47%</td>
+</tr>
+<tr>
+  <td>Skill erosion and over-reliance</td>
+  <td>56</td>
+  <td>35%</td>
+</tr>
+<tr>
+  <td>Overloaded peer review and publication system</td>
+  <td>38</td>
+  <td>24%</td>
+</tr>
+<tr>
+  <td>Errors and unverified work</td>
+  <td>27</td>
+  <td>17%</td>
+</tr>
+<tr>
+  <td>Pressure to publish more and faster</td>
+  <td>27</td>
+  <td>17%</td>
+</tr>
+<tr>
+  <td>Shallow and homogeneous research and writing</td>
+  <td>25</td>
+  <td>16%</td>
+</tr>
+<tr>
+  <td>Productivity and speed (positive)</td>
+  <td>25</td>
+  <td>16%</td>
+</tr>
+<tr>
+  <td>Early-career researchers disadvantaged</td>
+  <td>22</td>
+  <td>14%</td>
+</tr>
+<tr>
+  <td>Ethics, environment and dependence on big tech</td>
+  <td>21</td>
+  <td>13%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three more themes are just under 10% (16 answers each): less human exchange, meaning and well-being; unequal access and concentration of power; limits of AI as a tool.</p>
+<ul>
+<li><strong>The flood of low-quality work leads in every experience group</strong>, and it often comes with the peer-review complaint (30 of 76 answers): each paper may be fine, but the volume overwhelms reviewing.</li>
+<li><strong>Many blame incentives rather than the tools:</strong> publish-or-perish pressure and quantity over quality (17%).</li>
+<li><strong>Productivity, the top positive theme, comes almost only from young AI users:</strong> 24 of 25 mentions are from AI users and 18 from the 0–6 group. In 13 answers it sits next to the slop theme: &quot;I get more done, but the field is flooded.&quot;</li>
+<li><strong>Early-career disadvantage is raised by the early-career themselves:</strong> 20% of 0–6 answers, none of the 7–10 and 9% of the 11+ answers.</li>
+<li><strong>Non-users write about different harms:</strong> ethics, environment and big tech in 52% of their 29 answers (5% of AI users), errors and unverified work in 34% (13%).</li>
+</ul>
+<p><strong>Advice to the community.</strong> 21 answers speak directly to the research community, institutions or readers: what people should do or what must change. The 23 passages fall into four topics:</p>
+<p class="table-cap" id="table-21"><span class="fig-no">Table 21</span> Advice to the community in the F3 answers, by topic</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Advice topic</th>
+  <th>Answers</th>
+  <th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Check AI output and use AI only where you can judge it</td>
+  <td>7</td>
+  <td>&quot;supervision is mandatory, such that an experienced researcher to verify and acknowledge the research output&quot; (54)</td>
+</tr>
+<tr>
+  <td>Value quality and process over quantity</td>
+  <td>7</td>
+  <td>&quot;We need more deliberate, slow science […], not more agents and more papers&quot; (291)</td>
+</tr>
+<tr>
+  <td>Keep the thinking human and limit what AI does</td>
+  <td>5</td>
+  <td>&quot;As long as AI is used as a tool it offers improvements, but once if we allow it to take the steering wheel that's when the decline starts&quot; (373)</td>
+</tr>
+<tr>
+  <td>Let students and early-career researchers learn by doing</td>
+  <td>3</td>
+  <td>&quot;Early-career researchers need to do things themselves&quot; (114)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="note"><strong>Caveats:</strong> one person coded all answers. F3 was optional and followed the better/worse questions, so the answers mostly explain negative ratings; theme counts show what people chose to write about, not how common a view is in the whole sample.</p>
+
+<h2 id="6-4-main-benefits-and-concerns-f4-f6">6.4 Main benefits and concerns (F4, F6)</h2>
+<p>Faster implementation and experimentation is by far the most named benefit (66%); the top concerns are more low-quality papers (63%), overreliance that weakens researchers' own skills (56%) and errors going unnoticed (56%). Both questions allowed <strong>at most three</strong> options. Bars show the % of all 325 respondents choosing each option; F4 also had <em>None</em>, shown in grey.</p>
+<figure class="fig fig-tabs" id="fig-28"><div class="tabs" role="tablist" aria-label="Figure 28: choose group"><button type="button" role="tab" id="fig-28-tab-0" aria-selected="true" aria-controls="fig-28-panel-0" tabindex="0">F4 benefits</button><button type="button" role="tab" id="fig-28-tab-1" aria-selected="false" aria-controls="fig-28-panel-1" tabindex="-1">F6 concerns</button></div><div role="tabpanel" id="fig-28-panel-0" aria-labelledby="fig-28-tab-0"><button class="fig-btn" type="button" data-full="fig/F4_benefits.png" data-caption="Figure 28. Main benefits (F4) and main concerns (F6) about AI in research, all respondents — F4 benefits" aria-label="Enlarge figure 28: Main benefits (F4) and main concerns (F6) about AI in research, all respondents — F4 benefits"><img src="fig/F4_benefits.png" alt="Main benefits (F4) and main concerns (F6) about AI in research, all respondents — F4 benefits" loading="lazy"></button></div><div role="tabpanel" id="fig-28-panel-1" aria-labelledby="fig-28-tab-1" hidden><button class="fig-btn" type="button" data-full="fig/F6_concerns.png" data-caption="Figure 28. Main benefits (F4) and main concerns (F6) about AI in research, all respondents — F6 concerns" aria-label="Enlarge figure 28: Main benefits (F4) and main concerns (F6) about AI in research, all respondents — F6 concerns"><img src="fig/F6_concerns.png" alt="Main benefits (F4) and main concerns (F6) about AI in research, all respondents — F6 concerns" loading="lazy"></button></div><figcaption><span class="fig-no">Figure 28</span> Main benefits (F4) and main concerns (F6) about AI in research, all respondents <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<p class="table-cap" id="table-22"><span class="fig-no">Table 22</span> Number of options ticked in F4 and F6 (at most three)</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Options ticked</th>
+  <th>F4 benefits</th>
+  <th>F6 concerns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>None</td>
+  <td>60</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>35</td>
+  <td>11</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>49</td>
+  <td>12</td>
+</tr>
+<tr>
+  <td>3 (maximum)</td>
+  <td>181</td>
+  <td>302</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Respondents used every choice for concerns but not for benefits.</strong> 93% ticked the maximum of three concerns, and nobody chose <em>None</em>. For benefits, 18% chose <em>None</em> and 56% ticked three.</li>
+<li><strong>The F6 shares are therefore capped by the limit.</strong> Many of the F6 <em>Other</em> answers say so directly (below), so the real level of concern is higher than the chart can show.</li>
+</ul>
+<p><strong>F4 <em>Other</em> (12 answers).</strong> None names a clearly new benefit:</p>
+<ul>
+<li>2 say &quot;all of the above&quot;;</li>
+<li>1 names fast drafting;</li>
+<li>1 names data visualization (708), a more general wording of the D5 task <em>Creating tables and figures</em>;</li>
+<li>4 qualify a listed benefit: writing helps only to a limited extent (235, 272); literature search yes, synthesis no (142, 348);</li>
+<li>4 object to the question: it is biased towards benefits (177); AI &quot;detracts, rather than benefiting&quot; (174); faster is not better (220); not sure as a non-user (71).</li>
+</ul>
+<p><strong>F6 <em>Other</em> (28 answers):</strong></p>
+<ul>
+<li><strong>13 say &quot;all of the above&quot; or protest the limit of three</strong>, e.g. &quot;why limit to 3?&quot; (206), &quot;I wanted to check most of these&quot; (235).</li>
+<li><strong>4 name environmental impact</strong>, which is not on the list (38, 71, 119, 153). It also comes up in F3.</li>
+<li><strong>4 name problems of peer review and the publishing system</strong> (63, 124, 273, and 708: authors may use AI but reviewers may not).</li>
+<li><strong>3 name the loss of community or purpose</strong> (94, 259, 348).</li>
+<li><strong>2–3 name ethics or complicity</strong> (230, 262, and 119 on biases).</li>
+<li><strong>4 others:</strong> 45, 215, 646, 676.</li>
+</ul>
+<h2 id="6-5-felt-in-respondents-own-work-f5-f7">6.5 Felt in respondents' own work (F5, F7)</h2>
+<p>Benefits are confirmed from experience; concerns are often about other people's work. F5 and F7 were asked only for the options a respondent had chosen in F4 or F6, so each bar is the % of the respondents who chose that option (n in the label).</p>
+<figure class="fig" id="fig-29"><button class="fig-btn" type="button" data-full="fig/F5_F7_own_experience.png" data-caption="Figure 29. Experienced the benefit (F5) and own work affected by the concern (F7), among those who chose the option" aria-label="Enlarge figure 29: Experienced the benefit (F5) and own work affected by the concern (F7), among those who chose the option"><img src="fig/F5_F7_own_experience.png" alt="Experienced the benefit (F5) and own work affected by the concern (F7), among those who chose the option" loading="lazy"></button><figcaption><span class="fig-no">Figure 29</span> Experienced the benefit (F5) and own work affected by the concern (F7), among those who chose the option <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<ul>
+<li><strong>Benefits: 79–93% Yes for every listed benefit.</strong> People mostly name benefits they have felt; 201 of the 265 who named a benefit confirmed every one of them.</li>
+<li><strong>Better writing is among the least confirmed benefits (81%; 15 said No).</strong> Native English speakers who choose it often mean a benefit for others: 7 of 16 said No (see 6.7).</li>
+<li><strong>Two kinds of concern.</strong> <em>Pressure to publish</em> (81% Yes) and <em>unequal access to paid tools</em> (79%) are chosen by few, but almost all of them feel it themselves. <em>Errors going unnoticed</em> and <em>plagiarism</em> are chosen by many but felt by about a third (34% Yes each, 44% and 45% No): worries about the field rather than their own work.</li>
+<li><strong>More than half say overreliance has affected their own work (54%)</strong>: an admission about themselves, not only about students. The figure is 62% at 0–6 years and 42% at 11+.</li>
+<li><strong>Data privacy is the most uncertain concern</strong> (28% Not sure).</li>
+<li><strong>Only 92 of 325 say every concern they chose has affected them, and 74 say none has.</strong></li>
+<li>Smaller groups worth noting (n in brackets):<ul>
+<li>almost every 0–6 respondent who chose unequal access says it affected them (20 of 21);</li>
+<li>plagiarism affected 46% of 11+ choosers (35) against 26–31% of younger choosers, likely through reviewing and supervising;</li>
+<li>homogenization affected 81% of Asian choosers (21) against 33–40% elsewhere;</li>
+<li>Northern American respondents confirm faster implementation less often (78% of 37, against 97–98% elsewhere).</li>
+</ul>
+</li>
+</ul>
+<h2 id="6-6-top-three-benefits-and-concerns-by-group-f4-">6.6 Top three benefits and concerns by group (F4, F6)</h2>
+<p>Each tab shows the % of a group choosing each option; the three most chosen options per group are shaded (darker = higher rank; ties share a rank). Groups: experience (0–6, 7–10, 11+ years); AI use (non-users: C1 <em>AI tools in general</em> = <em>Never</em>); region (Europe, Northern America, Asia; Northern America is 60 of the 61 respondents from the Americas; Oceania, Africa and no answer are left out); native English (B2; 8 <em>Prefer not to say</em> or blank left out).</p>
+<figure class="fig fig-tabs" id="fig-30"><div class="tabs" role="tablist" aria-label="Figure 30: choose group"><button type="button" role="tab" id="fig-30-tab-0" aria-selected="true" aria-controls="fig-30-panel-0" tabindex="0">By experience</button><button type="button" role="tab" id="fig-30-tab-1" aria-selected="false" aria-controls="fig-30-panel-1" tabindex="-1">By AI use</button><button type="button" role="tab" id="fig-30-tab-2" aria-selected="false" aria-controls="fig-30-panel-2" tabindex="-1">By region</button><button type="button" role="tab" id="fig-30-tab-3" aria-selected="false" aria-controls="fig-30-panel-3" tabindex="-1">By native English</button></div><div role="tabpanel" id="fig-30-panel-0" aria-labelledby="fig-30-tab-0"><button class="fig-btn" type="button" data-full="fig/F4_F6_top3_by_experience.png" data-caption="Figure 30. Share of respondents choosing each benefit (F4) and concern (F6), top three per group shaded — By experience" aria-label="Enlarge figure 30: Share of respondents choosing each benefit (F4) and concern (F6), top three per group shaded — By experience"><img src="fig/F4_F6_top3_by_experience.png" alt="Share of respondents choosing each benefit (F4) and concern (F6), top three per group shaded — By experience" loading="lazy"></button></div><div role="tabpanel" id="fig-30-panel-1" aria-labelledby="fig-30-tab-1" hidden><button class="fig-btn" type="button" data-full="fig/F4_F6_top3_by_AI_use.png" data-caption="Figure 30. Share of respondents choosing each benefit (F4) and concern (F6), top three per group shaded — By AI use" aria-label="Enlarge figure 30: Share of respondents choosing each benefit (F4) and concern (F6), top three per group shaded — By AI use"><img src="fig/F4_F6_top3_by_AI_use.png" alt="Share of respondents choosing each benefit (F4) and concern (F6), top three per group shaded — By AI use" loading="lazy"></button></div><div role="tabpanel" id="fig-30-panel-2" aria-labelledby="fig-30-tab-2" hidden><button class="fig-btn" type="button" data-full="fig/F4_F6_top3_by_region.png" data-caption="Figure 30. Share of respondents choosing each benefit (F4) and concern (F6), top three per group shaded — By region" aria-label="Enlarge figure 30: Share of respondents choosing each benefit (F4) and concern (F6), top three per group shaded — By region"><img src="fig/F4_F6_top3_by_region.png" alt="Share of respondents choosing each benefit (F4) and concern (F6), top three per group shaded — By region" loading="lazy"></button></div><div role="tabpanel" id="fig-30-panel-3" aria-labelledby="fig-30-tab-3" hidden><button class="fig-btn" type="button" data-full="fig/F4_F6_top3_by_native_English.png" data-caption="Figure 30. Share of respondents choosing each benefit (F4) and concern (F6), top three per group shaded — By native English" aria-label="Enlarge figure 30: Share of respondents choosing each benefit (F4) and concern (F6), top three per group shaded — By native English"><img src="fig/F4_F6_top3_by_native_English.png" alt="Share of respondents choosing each benefit (F4) and concern (F6), top three per group shaded — By native English" loading="lazy"></button></div><figcaption><span class="fig-no">Figure 30</span> Share of respondents choosing each benefit (F4) and concern (F6), top three per group shaded <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<p><strong>By experience</strong></p>
+<ul>
+<li><strong>Benefits:</strong> the same top three in every group: implementation, literature search, writing. Faster implementation falls steeply with experience (78% → 62% → 46%), and <em>None</em> rises (11% → 21% → 30%).</li>
+<li><strong>Concerns:</strong> 0–6 and 7–10 put low-quality papers first (64%, 74%); <strong>11+ puts overreliance first (58%)</strong>, ahead of errors (57%) and low-quality papers (55%). Pressure to publish falls with experience (35% → 23% → 13%).</li>
+</ul>
+<p><strong>By AI use</strong></p>
+<ul>
+<li><strong>Benefits:</strong> 39 of the 50 non-users (78%) chose <em>None</em>; only 11 named any benefit.</li>
+<li><strong>Concerns:</strong> AI users put low-quality papers first (69%); <strong>non-users put overreliance first (66%)</strong>, then errors (54%) and plagiarism (46%, against 25% of users).</li>
+<li><strong>Unusual:</strong> only 30% of non-users chose low-quality papers, against 69% of users. The flood of papers is noticed most by the people who use AI and review the output. 22% of non-users wrote an <em>Other</em> concern, mostly &quot;all of the above&quot; or the environment.</li>
+</ul>
+<p><strong>By region</strong></p>
+<ul>
+<li><strong>Benefits:</strong> same top three everywhere, but Asia is higher on every option (implementation 85% against 59–62%), and only 1 of 72 Asian respondents chose <em>None</em> (23% in Europe and Northern America).</li>
+<li><strong>Most of this is who answered, not region:</strong> the Asian group has no non-users, 90% daily AI users and 68% respondents with 0–6 years. Among AI users only, faster implementation is 71% in Europe, 80% in Northern America and 85% in Asia.</li>
+<li><strong>Concerns:</strong> Northern America and Asia put low-quality papers clearly first (70%, 72%). Europe puts overreliance first (58%), with errors (57%) and low-quality papers (56%) close behind. Asia worries less about overreliance (43%).</li>
+</ul>
+<p><strong>By native English</strong></p>
+<ul>
+<li><strong>Benefits:</strong> writing is the second benefit for non-native speakers (42%) and only 15% for native speakers, where it drops out of the top three. 28% of native speakers chose <em>None</em>, against 14% of non-native speakers.</li>
+<li><strong>Concerns:</strong> the same top three. Native speakers name plagiarism more often (38% against 24%), non-native speakers errors (58% against 49%).</li>
+</ul>
+<h2 id="6-7-the-writing-benefit-and-native-english-f4-f5">6.7 The writing benefit and native English (F4, F5, B2)</h2>
+<p>F4 lists <em>Better writing, especially for non-native English speakers</em>. Non-native speakers choose it far more often and confirm it from their own work; native speakers who choose it often mean a benefit for others. B2 asks whether English is one of the languages the respondent grew up speaking.</p>
+<p class="table-cap" id="table-23"><span class="fig-no">Table 23</span> The writing benefit (F4) and own experience of it (F5), by native English (B2)</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Group (B2)</th>
+  <th>Respondents</th>
+  <th>Chose better writing</th>
+  <th>% of AI users in the group</th>
+  <th>Experienced it (F5 Yes)</th>
+  <th>F5 No</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Native English</td>
+  <td>104</td>
+  <td>16 (15%)</td>
+  <td>19%</td>
+  <td>9 of 16 (56%)</td>
+  <td>7</td>
+</tr>
+<tr>
+  <td>Non-native English</td>
+  <td>213</td>
+  <td>89 (42%)</td>
+  <td>45%</td>
+  <td>76 of 89 (85%)</td>
+  <td>8</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Asia's high writing share comes from language, not region.</strong> Among AI users, non-native speakers choose the writing benefit at a similar rate everywhere (42% in Europe, 44% in Northern America, 49% in Asia), and native speakers at 10–27%. Asia simply has the most non-native speakers (85%; Europe 80%, Northern America 20%).</li>
+<li><strong>Among 11+ respondents the writing benefit is confirmed least (72%).</strong> Native speakers confirm it less (3 of 6) than non-native speakers (20 of 26), but most of the 8 <em>No</em> answers in this group come from non-native speakers (5).</li>
+</ul>
+<h2 id="6-8-estimated-ai-use-in-the-field-f8-f9">6.8 Estimated AI use in the field (F8, F9)</h2>
+<p>Most respondents believe AI is already everywhere: the typical estimate is that 60–79% of 2026 papers had substantial AI assistance (F8) and that 80% or more of researchers use AI agents at least weekly (F9). Bars show the five estimates as % of the respondents who gave one; <em>Don't know</em> (DK) is shown on the right as % of the whole group.</p>
+<figure class="fig" id="fig-31"><button class="fig-btn" type="button" data-full="fig/F8_F9_estimates.png" data-caption="Figure 31. Estimated share of AI-assisted papers (F8) and of weekly AI-agent users (F9), by experience and AI use" aria-label="Enlarge figure 31: Estimated share of AI-assisted papers (F8) and of weekly AI-agent users (F9), by experience and AI use"><img src="fig/F8_F9_estimates.png" alt="Estimated share of AI-assisted papers (F8) and of weekly AI-agent users (F9), by experience and AI use" loading="lazy"></button><figcaption><span class="fig-no">Figure 31</span> Estimated share of AI-assisted papers (F8) and of weekly AI-agent users (F9), by experience and AI use <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<p class="table-cap" id="table-24"><span class="fig-no">Table 24</span> Estimated share of AI-assisted papers (F8) and of weekly AI-agent users (F9), by experience and AI use</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Group</th>
+  <th>F8 mean / median class</th>
+  <th>F8 Don't know</th>
+  <th>F9 mean / median class</th>
+  <th>F9 Don't know</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>All (325)</td>
+  <td>67% / 60–79%</td>
+  <td>14%</td>
+  <td>73% / 80% or more</td>
+  <td>11%</td>
+</tr>
+<tr>
+  <td>0–6 years (171)</td>
+  <td>70% / 60–79%</td>
+  <td>12%</td>
+  <td>75% / 80% or more</td>
+  <td>8%</td>
+</tr>
+<tr>
+  <td>7–10 years (53)</td>
+  <td>66% / 60–79%</td>
+  <td>8%</td>
+  <td>75% / 80% or more</td>
+  <td>6%</td>
+</tr>
+<tr>
+  <td>11+ years (101)</td>
+  <td>62% / 60–79%</td>
+  <td>20%</td>
+  <td>67% / 60–79%</td>
+  <td>18%</td>
+</tr>
+<tr>
+  <td>AI users (275)</td>
+  <td>69% / 60–79%</td>
+  <td>13%</td>
+  <td>75% / 80% or more</td>
+  <td>9%</td>
+</tr>
+<tr>
+  <td>Non-users (50)</td>
+  <td>52% / 40–59%</td>
+  <td>20%</td>
+  <td>58% / 40–59%</td>
+  <td>20%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Means use the class midpoints (10, 30, 50, 70, 90) and leave out <em>Don't know</em>; they are a rough guide only.</p>
+<ul>
+<li><strong>Experienced respondents and non-users are the most unsure:</strong> about one in five answered <em>Don't know</em> to each question.</li>
+</ul>
+<h2 id="6-9-estimates-compared-with-respondents-own-use-">6.9 Estimates compared with respondents' own use (F8, F9, C1)</h2>
+<p>Respondents overestimate how many researchers use AI agents. In this sample, 52% use AI agents weekly or more (C1), yet 53% of respondents estimate that <strong>80% or more</strong> of researchers do. Since the sample probably leans towards AI users, the real gap for the field is likely larger. Light dots: the share of the group that uses AI agents weekly or more; dark dots: the group's mean F9 estimate.</p>
+<figure class="fig" id="fig-32"><button class="fig-btn" type="button" data-full="fig/F9_estimate_vs_own_agent_use.png" data-caption="Figure 32. Weekly AI-agent use: own answers (C1) vs estimate for the field (F9)" aria-label="Enlarge figure 32: Weekly AI-agent use: own answers (C1) vs estimate for the field (F9)"><img src="fig/F9_estimate_vs_own_agent_use.png" alt="Weekly AI-agent use: own answers (C1) vs estimate for the field (F9)" loading="lazy"></button><figcaption><span class="fig-no">Figure 32</span> Weekly AI-agent use: own answers (C1) vs estimate for the field (F9) <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<p>For F9 (share of researchers using AI agents weekly) respondents are grouped by their own use of <strong>AI agents</strong>; for F8 (share of AI-assisted papers) by their own use of <strong>AI tools in general</strong>. <em>n</em> = respondents at that level of use; <em>mean</em> = mean estimate (class midpoints, <em>Don't know</em> left out); <em>80%+</em> = share of the estimates that are <em>80% or more</em>; <em>DK</em> = <em>Don't know</em>, as % of <em>n</em>.</p>
+<p class="table-cap" id="table-25"><span class="fig-no">Table 25</span> Estimates for the field (F9, F8) by the respondent&#x27;s own AI use (C1)</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Own use (C1)</th>
+  <th>F9 n</th>
+  <th>F9 mean</th>
+  <th>F9 80%+</th>
+  <th>F9 DK</th>
+  <th>F8 n</th>
+  <th>F8 mean</th>
+  <th>F8 80%+</th>
+  <th>F8 DK</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Daily or more</td>
+  <td>113</td>
+  <td>85%</td>
+  <td>83%</td>
+  <td>1%</td>
+  <td>192</td>
+  <td>72%</td>
+  <td>48%</td>
+  <td>8%</td>
+</tr>
+<tr>
+  <td>Weekly</td>
+  <td>56</td>
+  <td>75%</td>
+  <td>54%</td>
+  <td>7%</td>
+  <td>44</td>
+  <td>65%</td>
+  <td>27%</td>
+  <td>7%</td>
+</tr>
+<tr>
+  <td>Monthly</td>
+  <td>20</td>
+  <td>68%</td>
+  <td>37%</td>
+  <td>5%</td>
+  <td>16</td>
+  <td>57%</td>
+  <td>11%</td>
+  <td>44%</td>
+</tr>
+<tr>
+  <td>Less than monthly</td>
+  <td>21</td>
+  <td>54%</td>
+  <td>11%</td>
+  <td>14%</td>
+  <td>23</td>
+  <td>51%</td>
+  <td>14%</td>
+  <td>39%</td>
+</tr>
+<tr>
+  <td>Never</td>
+  <td>115</td>
+  <td>61%</td>
+  <td>27%</td>
+  <td>23%</td>
+  <td>50</td>
+  <td>52%</td>
+  <td>8%</td>
+  <td>20%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>The gap is largest for the 11+ group:</strong> 29% of them use agents weekly, but they estimate 67% on average.</li>
+<li><strong>People judge the field by their own habits:</strong> the estimate rises with a respondent's own agent use (Spearman ρ = 0.51, p &lt; 0.001, n = 290). The F8 estimate (right half of the table) follows a respondent's general AI use more weakly (ρ = 0.38): daily users estimate 72% of papers, non-users 52%.</li>
+<li><strong>F8 is about papers, not people,</strong> so it cannot be checked against C1 directly. It is in line with own use: 73% of respondents use AI tools weekly or more, and the mean F8 estimate is 67%. Respondents who use AI monthly or less often answer <em>Don't know</em> much more often (39–44%).</li>
+</ul>
+<h2 id="6-10-anything-else-final-question-free-text">6.10 Anything else? (final question, free text)</h2>
+<p>The last question asked: <em>&quot;Is there anything else about AI in research that we haven't covered and you would like to mention?&quot;</em> 69 of the 325 respondents (21%) answered: 29 of 171 with 0–6 years (17%), 9 of 53 with 7–10 (17%) and 31 of 101 with 11+ (31%). 60 of them had also answered F3. Answers average 240 characters (median 185); 8 are in Chinese, 3 of them just &quot;None&quot;. The answers were coded like F3, using the F3 themes where they fit; comments about the survey itself are coded separately and do not count towards tone.</p>
+<p><strong>Tone:</strong> 61% of the answers are negative only, 10% mixed, 9% positive only and 20% neither (only feedback on the survey, practical points or nothing to add). Non-users are almost all negative (17 of 19, 89%), against half of the AI users (25 of 50).</p>
+<p class="table-cap" id="table-26"><span class="fig-no">Table 26</span> Most frequent themes in the final free-text answers (at least 4 of 69 answers)</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Theme (share of the 69 answers)</th>
+  <th>Answers</th>
+  <th>%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Skill erosion and over-reliance</td>
+  <td>13</td>
+  <td>19%</td>
+</tr>
+<tr>
+  <td>Ethics, environment and dependence on big tech</td>
+  <td>12</td>
+  <td>17%</td>
+</tr>
+<tr>
+  <td><em>Survey:</em> a topic the survey did not cover</td>
+  <td>12</td>
+  <td>17%</td>
+</tr>
+<tr>
+  <td><em>Survey:</em> a specific question or answer option</td>
+  <td>8</td>
+  <td>12%</td>
+</tr>
+<tr>
+  <td><em>Survey:</em> framing or neutrality of the questionnaire</td>
+  <td>7</td>
+  <td>10%</td>
+</tr>
+<tr>
+  <td>Less human exchange, meaning and well-being</td>
+  <td>5</td>
+  <td>7%</td>
+</tr>
+<tr>
+  <td>Threat to the field and to academia</td>
+  <td>5</td>
+  <td>7%</td>
+</tr>
+<tr>
+  <td>AI does not belong in research</td>
+  <td>5</td>
+  <td>7%</td>
+</tr>
+<tr>
+  <td>Limits of AI as a tool</td>
+  <td>4</td>
+  <td>6%</td>
+</tr>
+<tr>
+  <td>Optimism: use will mature (positive)</td>
+  <td>4</td>
+  <td>6%</td>
+</tr>
+<tr>
+  <td>AI is here to stay; research must adapt</td>
+  <td>4</td>
+  <td>6%</td>
+</tr>
+<tr>
+  <td>Nothing to add</td>
+  <td>4</td>
+  <td>6%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Experienced respondents add worries about how juniors learn.</strong> 12 of the 13 skill-erosion answers come from respondents with 11+ years (39% of their answers): research as an apprenticeship that AI shortcuts, students lost in AI-generated reports, poster presenters who cannot discuss their own work.</li>
+<li><strong>Ethics and the environment come mostly from non-users:</strong> 8 of their 19 answers (42%), against 4 of 50 AI users. The environment is named in 7 answers, often with the complaint that the survey left it out.</li>
+<li><strong>One in three answers is about the survey itself (24).</strong> 12 name a missing topic (ethics and environment, peer review and the research ecosystem, team conflicts, pressure, the AI bubble, researchers who study LLMs); 8 comment on a question (3 wanted to pick more than three concerns, 2 asked for a definition of AI); 7 on its framing: 6 find it leaning towards AI or assuming that thinking can be offloaded, one finds it too adversarial towards AI.</li>
+<li><strong>Some reject AI in research outright:</strong> 5 answers, 4 of them from non-users; 5 also see a threat to the field or to academia (AI bubble, job losses, academia hollowed out).</li>
+<li><strong>Issues not raised in F3:</strong> unfair AI detection and disclosure (3 answers: disclosing AI use draws extra scrutiny, detectors flag human text, experienced researchers hide their use better), disagreement over AI use within teams (2), and the mental load of running many agent tasks at once.</li>
+<li><strong>Positive voices are few and look ahead</strong> (13 positive-only or mixed answers, all but one from AI users): use will mature, AI should be embraced, and new uses such as end-to-end problem solving or tools that find overlooked papers.</li>
+</ul>
+<p><strong>Advice to the community.</strong> 12 answers (17%) give direct advice, and it pulls in opposite directions:</p>
+<p class="table-cap" id="table-27"><span class="fig-no">Table 27</span> Advice to the community in the final free-text answers, by topic</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Advice topic</th>
+  <th>Answers</th>
+  <th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Update rules, assessment and training</td>
+  <td>4</td>
+  <td>&quot;conference organisers and journal publishers must come up with some new policies so that genuine human-written texts are not flagged as &quot;AI-generated&quot;&quot; (404)</td>
+</tr>
+<tr>
+  <td>Keep the thinking human</td>
+  <td>2</td>
+  <td>&quot;That's a line that research should never cross.&quot; (292)</td>
+</tr>
+<tr>
+  <td>Debate values; AI use is a choice</td>
+  <td>2</td>
+  <td>&quot;we need to have a conversation about community values before we talk about how our community should maintain those values&quot; (348)</td>
+</tr>
+<tr>
+  <td>Do not use AI in research</td>
+  <td>2</td>
+  <td>&quot;we should reject this epistemically toxic technology in its entirety&quot; (259)</td>
+</tr>
+<tr>
+  <td>Embrace AI and work with it</td>
+  <td>2</td>
+  <td>&quot;AI is coming, we should embrace it with rational use&quot; (556)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="note"><strong>Caveats:</strong> one person coded all answers. The question was optional and came last, and experienced respondents answered it more often; theme counts show what people chose to add, not how common a view is. Groups are small (7–10: 9 answers; non-users: 19).</p>
+
+<h1 id="chapter-7-supervision-sections-g-and-h">Chapter 7. Supervision (sections G and H)</h1>
+<p>Sections G and H ask about supervision from both sides. Respondents are put into three groups by A7 (role in supervision):</p>
+<p class="table-cap" id="table-28"><span class="fig-no">Table 28</span> Supervision groups used in this chapter (A7, A8)</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Group</th>
+  <th>Definition</th>
+  <th>n</th>
+  <th>Answered</th>
+  <th>Mean experience (A1)</th>
+  <th>Median class</th>
+  <th>0–3 / 4–6 / 7–10 / 11–15 / 16+ years</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Students</td>
+  <td>Have a supervisor, do not supervise</td>
+  <td>142</td>
+  <td>G</td>
+  <td>3.7 years</td>
+  <td>0–3</td>
+  <td>52 / 36 / 10 / 1 / 1%</td>
+</tr>
+<tr>
+  <td>Student-supervisors</td>
+  <td>Have a supervisor and supervise others</td>
+  <td>33</td>
+  <td>G and H</td>
+  <td>6.0 years</td>
+  <td>4–6</td>
+  <td>30 / 30 / 27 / 9 / 3%</td>
+</tr>
+<tr>
+  <td>Supervisors</td>
+  <td>Supervise, have no supervisor</td>
+  <td>107</td>
+  <td>H</td>
+  <td>13.1 years</td>
+  <td>11–15</td>
+  <td>1 / 11 / 21 / 26 / 41%</td>
+</tr>
+<tr>
+  <td><em>Supervising 3+ years</em></td>
+  <td>Student-supervisors and supervisors who have supervised for 3 years or more (A8)</td>
+  <td>90</td>
+  <td>H2, H3</td>
+  <td>14.0 years</td>
+  <td>11–15</td>
+  <td>0 / 10 / 13 / 29 / 48%</td>
+</tr>
+<tr>
+  <td>Independent</td>
+  <td>Neither (not in this chapter)</td>
+  <td>43</td>
+  <td>—</td>
+  <td>10.8 years</td>
+  <td>11–15</td>
+  <td>16 / 14 / 19 / 19 / 33%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mean experience uses the class midpoints of A1 (1.5, 5, 8.5, 13 years) and 18 years for <em>16+</em>; it is a rough guide. Counting <em>16+</em> as 20 years moves the supervisors' mean to 13.9 and leaves the students' and student-supervisors' means unchanged (within 0.1).</p>
+<p>Only respondents who have supervised for 3 years or more were asked H2 and H3 (change compared with two years ago). This group holds 83 supervisors and 7 student-supervisors. The 7 are too few to analyse on their own, so they stay in the group and are not shown separately.</p>
+<h2 id="7-1-most-important-source-of-help-g1">7.1 Most important source of help (G1)</h2>
+<p>Supervisors stay the main source of help for <strong>conceptualization</strong> (66% of students, 59% of student-supervisors). For <strong>literature</strong>, <strong>data collection</strong> and <strong>data analysis</strong>, AI is the main source for about half the students. Student-supervisors rely on AI less than students for literature (39% vs 56%) and turn more to literature search (52%). Bars show % of those who needed help at that stage; <em>N/A</em> (did not need help) is shown on the right as count and % of the group.</p>
+<figure class="fig" id="fig-33"><button class="fig-btn" type="button" data-full="fig/G1_sources_by_role.png" data-caption="Figure 33. Most important source of help per research stage (G1): all students (students + student-supervisors), then each group" aria-label="Enlarge figure 33: Most important source of help per research stage (G1): all students (students + student-supervisors), then each group"><img src="fig/G1_sources_by_role.png" alt="Most important source of help per research stage (G1): all students (students + student-supervisors), then each group" loading="lazy"></button><figcaption><span class="fig-no">Figure 33</span> Most important source of help per research stage (G1): all students (students + student-supervisors), then each group <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<p class="table-cap" id="table-29"><span class="fig-no">Table 29</span> The supervisor and AI as the main source of help (G1), % of those who needed help, and N/A as count and % of the group</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Stage</th>
+  <th>Supervisor: all / students / student-sup.</th>
+  <th>AI: all / students / student-sup.</th>
+  <th>N/A: all (175)</th>
+  <th>N/A: students (142)</th>
+  <th>N/A: student-sup. (33)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Conceptualization</td>
+  <td>65% / 66% / 59%</td>
+  <td>10% / 11% / 4%</td>
+  <td>17 (10%)</td>
+  <td>11 (8%)</td>
+  <td>6 (18%)</td>
+</tr>
+<tr>
+  <td>Literature and knowledge acquisition</td>
+  <td>5% / 5% / 3%</td>
+  <td>52% / 56% / 39%</td>
+  <td>9 (5%)</td>
+  <td>7 (5%)</td>
+  <td>2 (6%)</td>
+</tr>
+<tr>
+  <td>Study or experiment design</td>
+  <td>42% / 44% / 33%</td>
+  <td>34% / 34% / 33%</td>
+  <td>20 (11%)</td>
+  <td>14 (10%)</td>
+  <td>6 (18%)</td>
+</tr>
+<tr>
+  <td>Data collection and experimentation</td>
+  <td>18% / 17% / 22%</td>
+  <td>51% / 53% / 41%</td>
+  <td>30 (17%)</td>
+  <td>24 (17%)</td>
+  <td>6 (18%)</td>
+</tr>
+<tr>
+  <td>Data analysis and interpretation</td>
+  <td>27% / 27% / 25%</td>
+  <td>50% / 50% / 50%</td>
+  <td>28 (16%)</td>
+  <td>19 (13%)</td>
+  <td>9 (27%)</td>
+</tr>
+<tr>
+  <td>Writing and dissemination</td>
+  <td>43% / 43% / 40%</td>
+  <td>36% / 36% / 36%</td>
+  <td>27 (15%)</td>
+  <td>19 (13%)</td>
+  <td>8 (24%)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Student-supervisors need help less often than students at every stage:</strong> they answer <em>N/A</em> more often for conceptualization (18% vs 8%), study design (18% vs 10%), data analysis (27% vs 13%) and writing (24% vs 13%). The gap is small for literature (6% vs 5%) and data collection (18% vs 17%). This fits their seniority. With 33 student-supervisors, one person is 3 points.</p>
+<p><strong>Where do under-supervised students get help?</strong> Students and student-supervisors are split by the two G2 supervision items, <em>detailed feedback on drafts</em> (G2a) and <em>involved in key decisions</em> (G2b):</p>
+<ul>
+<li><strong>Under-supervised (47):</strong> <em>Never</em> or <em>Rarely</em> on at least one of the two items (35 on feedback, 24 on decisions, 12 on both).</li>
+<li><strong>Well-supervised (76):</strong> <em>Often</em> or <em>Always</em> on both.</li>
+<li>The 52 in between (<em>Sometimes</em> on at least one, <em>Never</em>/<em>Rarely</em> on neither) are left out.</li>
+</ul>
+<figure class="fig" id="fig-34"><button class="fig-btn" type="button" data-full="fig/G1_sources_by_supervision.png" data-caption="Figure 34. Most important source of help (G1), under-supervised vs well-supervised students and student-supervisors" aria-label="Enlarge figure 34: Most important source of help (G1), under-supervised vs well-supervised students and student-supervisors"><img src="fig/G1_sources_by_supervision.png" alt="Most important source of help (G1), under-supervised vs well-supervised students and student-supervisors" loading="lazy"></button><figcaption><span class="fig-no">Figure 34</span> Most important source of help (G1), under-supervised vs well-supervised students and student-supervisors <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<p class="table-cap" id="table-30"><span class="fig-no">Table 30</span> Main source of help (G1), under-supervised (U) vs well-supervised (W), % of those who need help; p = Fisher&#x27;s exact test</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Stage</th>
+  <th>Supervisor U / W</th>
+  <th>Colleague U / W</th>
+  <th>AI U / W</th>
+  <th>p (supervisor)</th>
+  <th>p (colleague)</th>
+  <th>p (AI)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Conceptualization</td>
+  <td>35 / 87</td>
+  <td>42 / 4</td>
+  <td>19 / 4</td>
+  <td>&lt; 0.001</td>
+  <td>&lt; 0.001</td>
+  <td>0.020</td>
+</tr>
+<tr>
+  <td>Literature and knowledge acquisition</td>
+  <td>2 / 10</td>
+  <td>4 / 9</td>
+  <td>58 / 49</td>
+  <td>0.14</td>
+  <td>0.48</td>
+  <td>0.44</td>
+</tr>
+<tr>
+  <td>Study or experiment design</td>
+  <td>28 / 50</td>
+  <td>38 / 13</td>
+  <td>32 / 34</td>
+  <td>0.027</td>
+  <td>0.007</td>
+  <td>1.00</td>
+</tr>
+<tr>
+  <td>Data collection and experimentation</td>
+  <td>11 / 25</td>
+  <td>26 / 20</td>
+  <td>53 / 48</td>
+  <td>0.12</td>
+  <td>0.47</td>
+  <td>0.69</td>
+</tr>
+<tr>
+  <td>Data analysis and interpretation</td>
+  <td>14 / 37</td>
+  <td>26 / 19</td>
+  <td>55 / 40</td>
+  <td>0.014</td>
+  <td>0.47</td>
+  <td>0.17</td>
+</tr>
+<tr>
+  <td>Writing and dissemination</td>
+  <td>25 / 59</td>
+  <td>25 / 17</td>
+  <td>47 / 20</td>
+  <td>0.002</td>
+  <td>0.44</td>
+  <td>0.007</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>How to read the p-values.</strong> Each p comes from one Fisher's exact test: for one stage and one source, it compares how often under- and well-supervised respondents name that source as their main one (vs any other source), counting only those who need help at that stage (N/A left out). A small p means a gap that large would be unlikely if the two groups were really alike. The table holds 18 tests (6 stages × 3 sources), so a few p-values below 0.05 could appear by chance. After the Holm correction for multiple tests:</p>
+<ul>
+<li><p><strong>Clear differences (pass the correction):</strong> the supervisor for conceptualization (35% vs 87%) and writing (25% vs 59%), and colleagues for conceptualization (42% vs 4%).</p>
+</li>
+<li><p><strong>Borderline (p = 0.007 each, about 0.10 after correction):</strong> AI for writing (47% vs 20%) and colleagues for study design (38% vs 13%). The gaps are large and plausible, but the groups are small; we report them as borderline.</p>
+</li>
+<li><p><strong>Tendencies only (p between 0.01 and 0.05):</strong> the supervisor for data analysis and study design, and AI for conceptualization.</p>
+</li>
+<li><p><strong>Under-supervised students turn first to colleagues, then to AI.</strong> Across the six stages they name the supervisor at 1.0 stages on average (well-supervised 2.4, p &lt; 0.001), colleagues at 1.4 (0.7, p = 0.008) and AI at 2.3 (1.7, p = 0.09).</p>
+</li>
+<li><p><strong>Colleagues fill the gap for thinking tasks:</strong> clearly for conceptualization (42% vs 4%), borderline for study design (38% vs 13%).</p>
+</li>
+<li><p><strong>AI fills the gap for writing</strong> (47% vs 20%, borderline). For data analysis (55% vs 40%) the gap is not significant. In conceptualization AI also rises (19% vs 4%, a tendency), but colleagues rise much more.</p>
+</li>
+<li><p><strong>No difference for literature and data collection,</strong> where AI is the main source for about half of both groups anyway.</p>
+</li>
+<li><p>The groups are alike in other ways. Weekly AI use is 79% (under-supervised) vs 85% (well-supervised), and the supervisor's stance has a mean of 2.8 vs 2.7 on the 0–4 scale. The under-supervised group has more student-supervisors (26% vs 12%) and slightly more experience (5.1 vs 3.9 years).</p>
+</li>
+</ul>
+<h2 id="7-2-supervision-and-ai-from-the-student-s-side-g">7.2 Supervision and AI from the student's side (G2, G3)</h2>
+<figure class="fig fig-tabs" id="fig-35"><div class="tabs" role="tablist" aria-label="Figure 35: choose group"><button type="button" role="tab" id="fig-35-tab-0" aria-selected="true" aria-controls="fig-35-panel-0" tabindex="0">G2 Supervision</button><button type="button" role="tab" id="fig-35-tab-1" aria-selected="false" aria-controls="fig-35-panel-1" tabindex="-1">G3 Comfort</button></div><div role="tabpanel" id="fig-35-panel-0" aria-labelledby="fig-35-tab-0"><button class="fig-btn" type="button" data-full="fig/G2_by_role.png" data-caption="Figure 35. Supervision practice (G2) and comfort with AI in supervision (G3): all students (students + student-supervisors), then each group — G2 Supervision" aria-label="Enlarge figure 35: Supervision practice (G2) and comfort with AI in supervision (G3): all students (students + student-supervisors), then each group — G2 Supervision"><img src="fig/G2_by_role.png" alt="Supervision practice (G2) and comfort with AI in supervision (G3): all students (students + student-supervisors), then each group — G2 Supervision" loading="lazy"></button></div><div role="tabpanel" id="fig-35-panel-1" aria-labelledby="fig-35-tab-1" hidden><button class="fig-btn" type="button" data-full="fig/G3_by_role.png" data-caption="Figure 35. Supervision practice (G2) and comfort with AI in supervision (G3): all students (students + student-supervisors), then each group — G3 Comfort" aria-label="Enlarge figure 35: Supervision practice (G2) and comfort with AI in supervision (G3): all students (students + student-supervisors), then each group — G3 Comfort"><img src="fig/G3_by_role.png" alt="Supervision practice (G2) and comfort with AI in supervision (G3): all students (students + student-supervisors), then each group — G3 Comfort" loading="lazy"></button></div><figcaption><span class="fig-no">Figure 35</span> Supervision practice (G2) and comfort with AI in supervision (G3): all students (students + student-supervisors), then each group <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<p class="table-cap" id="table-31"><span class="fig-no">Table 31</span> Supervision and AI from the student&#x27;s side (G2, G3)</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Item</th>
+  <th>Students, all (175)</th>
+  <th>Students (142)</th>
+  <th>Student-supervisors (33)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Supervisor gives detailed feedback often/always (G2a)</td>
+  <td>52%</td>
+  <td>54%</td>
+  <td>45%</td>
+</tr>
+<tr>
+  <td>Involved in key decisions often/always (G2b)</td>
+  <td>57%</td>
+  <td>61%</td>
+  <td>36%</td>
+</tr>
+<tr>
+  <td>Uses AI to understand the supervisor's feedback, sometimes or more (G2c)</td>
+  <td>45%</td>
+  <td>46%</td>
+  <td>39%</td>
+</tr>
+<tr>
+  <td>Uses AI to decide whether to follow the feedback, sometimes or more (G2d)</td>
+  <td>23%</td>
+  <td>25%</td>
+  <td>15%</td>
+</tr>
+<tr>
+  <td>Comfortable telling the supervisor about own AI use (G3a)</td>
+  <td>48%</td>
+  <td>49%</td>
+  <td>42%</td>
+</tr>
+<tr>
+  <td>Comfortable if the supervisor used AI for feedback (G3b)</td>
+  <td>24%</td>
+  <td>25%</td>
+  <td>18%</td>
+</tr>
+<tr>
+  <td>Uncomfortable if the supervisor used AI for feedback (G3b)</td>
+  <td>57%</td>
+  <td>56%</td>
+  <td>64%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>One in four students uses AI to decide whether to follow the supervisor's feedback</strong> at least sometimes. This goes with their own AI use (ρ = 0.38) and the supervisor's stance (ρ = 0.34), not with how much feedback they get (ρ = 0.06).</li>
+</ul>
+<h2 id="7-3-the-supervisor-s-stance-on-ai-perceived-vs-o">7.3 The supervisor's stance on AI: perceived vs own (G4, H5)</h2>
+<p>Students describe their supervisors as more permissive than supervisors describe themselves. Among all students (students + student-supervisors, n = 162), 33% say their supervisor simply <em>encourages</em> AI and 11% say the supervisor <em>limits or prohibits</em> it. Among all supervisors (student-supervisors + supervisors, n = 126), 13% say they simply <em>encourage</em> AI, 48% <em>encourage it for some tasks</em> and 29% <em>limit or prohibit</em> it. The gap is widest for supervisors without a supervisor of their own: only 8% of them simply <em>encourage</em> AI, and 31% limit or prohibit it. Student-supervisors' own stance (31% <em>encourage</em>) is close to how students see their supervisors.</p>
+<figure class="fig" id="fig-36"><button class="fig-btn" type="button" data-full="fig/G4_H5_stance_by_role.png" data-caption="Figure 36. Stance on AI: the supervisor&#x27;s stance as students see it (G4) and supervisors&#x27; own stance towards their students (H5)" aria-label="Enlarge figure 36: Stance on AI: the supervisor&#x27;s stance as students see it (G4) and supervisors&#x27; own stance towards their students (H5)"><img src="fig/G4_H5_stance_by_role.png" alt="Stance on AI: the supervisor&#x27;s stance as students see it (G4) and supervisors&#x27; own stance towards their students (H5)" loading="lazy"></button><figcaption><span class="fig-no">Figure 36</span> Stance on AI: the supervisor&#x27;s stance as students see it (G4) and supervisors&#x27; own stance towards their students (H5) <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<p class="table-cap" id="table-32"><span class="fig-no">Table 32</span> Stance on AI by group (G4, H5): % of those who chose one of the five stances; Not expressed and Other as count and % of everyone who answered</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Group</th>
+  <th>n</th>
+  <th>Prohibits</th>
+  <th>Limits</th>
+  <th>Allows</th>
+  <th>Encourages some</th>
+  <th>Encourages</th>
+  <th>Answered</th>
+  <th>Not expressed</th>
+  <th>Other</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Students, all — supervisor's stance (G4)</td>
+  <td>162</td>
+  <td>2</td>
+  <td>9</td>
+  <td>25</td>
+  <td>31</td>
+  <td>33</td>
+  <td>175</td>
+  <td>7 (4%)</td>
+  <td>6 (3%)</td>
+</tr>
+<tr>
+  <td>Students — supervisor's stance (G4)</td>
+  <td>133</td>
+  <td>2</td>
+  <td>9</td>
+  <td>23</td>
+  <td>34</td>
+  <td>32</td>
+  <td>142</td>
+  <td>6 (4%)</td>
+  <td>3 (2%)</td>
+</tr>
+<tr>
+  <td>Student-supervisors — supervisor's stance (G4)</td>
+  <td>29</td>
+  <td>0</td>
+  <td>7</td>
+  <td>38</td>
+  <td>21</td>
+  <td>34</td>
+  <td>33</td>
+  <td>1 (3%)</td>
+  <td>3 (9%)</td>
+</tr>
+<tr>
+  <td>Supervisors, all — own stance (H5)</td>
+  <td>126</td>
+  <td>8</td>
+  <td>21</td>
+  <td>9</td>
+  <td>48</td>
+  <td>13</td>
+  <td>140</td>
+  <td>4 (3%)</td>
+  <td>10 (7%)</td>
+</tr>
+<tr>
+  <td>Student-supervisors — own stance (H5)</td>
+  <td>29</td>
+  <td>7</td>
+  <td>17</td>
+  <td>7</td>
+  <td>38</td>
+  <td>31</td>
+  <td>33</td>
+  <td>0 (0%)</td>
+  <td>4 (12%)</td>
+</tr>
+<tr>
+  <td>Supervisors — own stance (H5)</td>
+  <td>97</td>
+  <td>8</td>
+  <td>23</td>
+  <td>9</td>
+  <td>52</td>
+  <td>8</td>
+  <td>107</td>
+  <td>4 (4%)</td>
+  <td>6 (6%)</td>
+</tr>
+<tr>
+  <td>Supervising 3+ years — own stance (H5)</td>
+  <td>81</td>
+  <td>7</td>
+  <td>19</td>
+  <td>11</td>
+  <td>52</td>
+  <td>11</td>
+  <td>90</td>
+  <td>4 (4%)</td>
+  <td>5 (6%)</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>n</em> = respondents who chose one of the five stances; <em>Answered</em> = everyone in the group who saw the question. <em>Not expressed</em> (<em>Has not expressed a stance</em> / <em>I haven't expressed a stance to my students</em>) and <em>Other</em> are left out of the five stance columns. <em>Students, all</em> = students + student-supervisors (everyone who answered G4); <em>Supervisors, all</em> = student-supervisors + supervisors (everyone who answered H5).</p>
+<p><strong>Do students misread a mixed stance?</strong> Supervisors mostly say they <em>encourage AI for some tasks and discourage it for others</em> (48% of all supervisors) and seldom that they simply <em>encourage</em> it (13%). Students report a simply encouraging supervisor much more often (33%). One explanation is that students hear the encouraging half of a mixed message and miss the limits that come with it. The survey cannot check this directly: G4 and H5 come from different people, not from matched student–supervisor pairs. A future survey could ask students which tasks their supervisor discourages AI for.</p>
+<p class="table-cap" id="table-33"><span class="fig-no">Table 33</span> Stance by region: mean (0 = Prohibits … 4 = Encourages) and share who simply encourage or limit/prohibit AI</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Region</th>
+  <th>G4 students: n</th>
+  <th>G4 mean</th>
+  <th>G4 encourages</th>
+  <th>G4 limits or prohibits</th>
+  <th>H5 supervisors: n</th>
+  <th>H5 mean</th>
+  <th>H5 encourages</th>
+  <th>H5 limits or prohibits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Americas</td>
+  <td>26</td>
+  <td>2.62</td>
+  <td>23%</td>
+  <td>19%</td>
+  <td>19</td>
+  <td>2.16</td>
+  <td>11%</td>
+  <td>37%</td>
+</tr>
+<tr>
+  <td><strong>Asia</strong></td>
+  <td><strong>48</strong></td>
+  <td><strong>3.29</strong></td>
+  <td><strong>52%</strong></td>
+  <td><strong>2%</strong></td>
+  <td><strong>22</strong></td>
+  <td><strong>3.05</strong></td>
+  <td><strong>32%</strong></td>
+  <td><strong>9%</strong></td>
+</tr>
+<tr>
+  <td>Europe</td>
+  <td>72</td>
+  <td>2.60</td>
+  <td>25%</td>
+  <td>15%</td>
+  <td>75</td>
+  <td>2.33</td>
+  <td>11%</td>
+  <td>31%</td>
+</tr>
+</tbody>
+</table></div>
+<p>G4: students + student-supervisors (<em>Students, all</em>); H5: student-supervisors + supervisors (<em>Supervisors, all</em>). Oceania, Africa and <em>No answer</em> are too small to show.</p>
+<ul>
+<li><strong>Asia is the most permissive region, for students and supervisors alike.</strong> Half of the students in Asia (52%) say their supervisor simply <em>encourages</em> AI, against about a quarter in Europe and the Americas; only 1 of 48 reports a limiting or prohibiting supervisor. Supervisors in Asia agree: 32% simply encourage AI (11% elsewhere) and 9% limit or prohibit it (31–37% elsewhere). Asia vs Europe and the Americas together: Mann–Whitney p &lt; 0.001 for G4 and p = 0.005 for H5.</li>
+<li><strong>The gap between perceived and own stance holds in every region:</strong> students see their supervisors as more permissive than supervisors see themselves, in Asia too.</li>
+<li>Europe and the Americas are close to each other on both questions.</li>
+</ul>
+<h2 id="7-4-supervisors-practice-h1-h4">7.4 Supervisors' practice (H1, H4)</h2>
+<figure class="fig fig-tabs" id="fig-37"><div class="tabs" role="tablist" aria-label="Figure 37: choose group"><button type="button" role="tab" id="fig-37-tab-0" aria-selected="true" aria-controls="fig-37-panel-0" tabindex="0">H1 Students</button><button type="button" role="tab" id="fig-37-tab-1" aria-selected="false" aria-controls="fig-37-panel-1" tabindex="-1">H4 Practice</button></div><div role="tabpanel" id="fig-37-panel-0" aria-labelledby="fig-37-tab-0"><button class="fig-btn" type="button" data-full="fig/H1_by_role.png" data-caption="Figure 37. Number of students supervised (H1) and AI in supervision practice (H4): all supervisors (student-supervisors + supervisors), then each group and those supervising 3+ years — H1 Students" aria-label="Enlarge figure 37: Number of students supervised (H1) and AI in supervision practice (H4): all supervisors (student-supervisors + supervisors), then each group and those supervising 3+ years — H1 Students"><img src="fig/H1_by_role.png" alt="Number of students supervised (H1) and AI in supervision practice (H4): all supervisors (student-supervisors + supervisors), then each group and those supervising 3+ years — H1 Students" loading="lazy"></button></div><div role="tabpanel" id="fig-37-panel-1" aria-labelledby="fig-37-tab-1" hidden><button class="fig-btn" type="button" data-full="fig/H4_by_role.png" data-caption="Figure 37. Number of students supervised (H1) and AI in supervision practice (H4): all supervisors (student-supervisors + supervisors), then each group and those supervising 3+ years — H4 Practice" aria-label="Enlarge figure 37: Number of students supervised (H1) and AI in supervision practice (H4): all supervisors (student-supervisors + supervisors), then each group and those supervising 3+ years — H4 Practice"><img src="fig/H4_by_role.png" alt="Number of students supervised (H1) and AI in supervision practice (H4): all supervisors (student-supervisors + supervisors), then each group and those supervising 3+ years — H4 Practice" loading="lazy"></button></div><figcaption><span class="fig-no">Figure 37</span> Number of students supervised (H1) and AI in supervision practice (H4): all supervisors (student-supervisors + supervisors), then each group and those supervising 3+ years <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<p class="table-cap" id="table-34"><span class="fig-no">Table 34</span> Number of students supervised (H1)</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Group</th>
+  <th>1–2</th>
+  <th>3–5</th>
+  <th>6 or more</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Supervisors, all (140)</td>
+  <td>49</td>
+  <td>54</td>
+  <td>37</td>
+</tr>
+<tr>
+  <td>Student-supervisors (33)</td>
+  <td>19</td>
+  <td>12</td>
+  <td>2</td>
+</tr>
+<tr>
+  <td>Supervisors (107)</td>
+  <td>30</td>
+  <td>42</td>
+  <td>35</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>6 or more</em> merges <em>6–10</em> (25) and <em>More than 10</em> (12), because the last group is small.</p>
+<p class="table-cap" id="table-35"><span class="fig-no">Table 35</span> AI in supervision practice (H4), % of each group</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Item</th>
+  <th>Supervisors, all (140)</th>
+  <th>Student-sup.</th>
+  <th>Supervisors</th>
+  <th>Supervising 3+ years</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Discusses AI use with students often/always (H4a)</td>
+  <td>47</td>
+  <td>41</td>
+  <td>50</td>
+  <td>51</td>
+</tr>
+<tr>
+  <td>Students say which parts were done with AI, often/always (H4b)</td>
+  <td>35</td>
+  <td>16</td>
+  <td>42</td>
+  <td>41</td>
+</tr>
+<tr>
+  <td>Uses AI to prepare feedback, at least rarely (H4c)</td>
+  <td>41</td>
+  <td>47</td>
+  <td>39</td>
+  <td>41</td>
+</tr>
+<tr>
+  <td>Tells students about it always (H4d)</td>
+  <td>33</td>
+  <td>29</td>
+  <td>35</td>
+  <td>36</td>
+</tr>
+<tr>
+  <td>Lets AI do tasks a PhD student did before, sometimes or more (H4e)</td>
+  <td>45</td>
+  <td>63</td>
+  <td>40</td>
+  <td>45</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Student-supervisors delegate more to AI</strong> (63% hand former PhD-student tasks to AI at least sometimes) but are told less by their students (16% vs 42%).</li>
+<li><strong>Of the 56 supervisors who use AI to prepare feedback, 20 (36%) always tell the students,</strong> 13 often, 13 sometimes, 6 rarely and 4 never.</li>
+</ul>
+<h2 id="7-5-what-changed-compared-with-two-years-ago-h2-">7.5 What changed compared with two years ago (H2, H3; supervising 3+ years, n = 90)</h2>
+<figure class="fig fig-tabs" id="fig-38"><div class="tabs" role="tablist" aria-label="Figure 38: choose group"><button type="button" role="tab" id="fig-38-tab-0" aria-selected="true" aria-controls="fig-38-panel-0" tabindex="0">H2 Requests</button><button type="button" role="tab" id="fig-38-tab-1" aria-selected="false" aria-controls="fig-38-panel-1" tabindex="-1">H3 Supervision</button></div><div role="tabpanel" id="fig-38-panel-0" aria-labelledby="fig-38-tab-0"><button class="fig-btn" type="button" data-full="fig/H2_by_role.png" data-caption="Figure 38. Change compared with two years ago, respondents supervising 3+ years (83 supervisors and 7 student-supervisors, one group); Can&#x27;t say left out — H2 Requests" aria-label="Enlarge figure 38: Change compared with two years ago, respondents supervising 3+ years (83 supervisors and 7 student-supervisors, one group); Can&#x27;t say left out — H2 Requests"><img src="fig/H2_by_role.png" alt="Change compared with two years ago, respondents supervising 3+ years (83 supervisors and 7 student-supervisors, one group); Can&#x27;t say left out — H2 Requests" loading="lazy"></button></div><div role="tabpanel" id="fig-38-panel-1" aria-labelledby="fig-38-tab-1" hidden><button class="fig-btn" type="button" data-full="fig/H3_by_role.png" data-caption="Figure 38. Change compared with two years ago, respondents supervising 3+ years (83 supervisors and 7 student-supervisors, one group); Can&#x27;t say left out — H3 Supervision" aria-label="Enlarge figure 38: Change compared with two years ago, respondents supervising 3+ years (83 supervisors and 7 student-supervisors, one group); Can&#x27;t say left out — H3 Supervision"><img src="fig/H3_by_role.png" alt="Change compared with two years ago, respondents supervising 3+ years (83 supervisors and 7 student-supervisors, one group); Can&#x27;t say left out — H3 Supervision" loading="lazy"></button></div><figcaption><span class="fig-no">Figure 38</span> Change compared with two years ago, respondents supervising 3+ years (83 supervisors and 7 student-supervisors, one group); Can&#x27;t say left out <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<ul>
+<li><strong>Students ask fewer basic questions:</strong> 55% of supervisors see fewer (11% much less, 44% less); general requests fell for 31%. Strategic questions stay the same (70%; 15% see more), and 16% see more requests beyond research.</li>
+<li><strong>It is harder to tell what the student understands:</strong> 58% see this increasing (27% a lot), 21% decreasing.</li>
+<li><strong>Less language feedback</strong> (43% see a decrease), <strong>more time checking for errors</strong> (33% increase vs 23% decrease), <strong>less independence</strong> (35% decrease vs 15% increase) and <strong>higher productivity expectations</strong> (30% increase).</li>
+<li>Fewer basic questions are reported more often by supervisors who use AI less themselves (ρ = −0.33, p = 0.002) and are more restrictive (ρ = −0.28, p = 0.014).</li>
+</ul>
+<h2 id="7-6-the-six-hypotheses">7.6 The six hypotheses</h2>
+<p>The verdicts below take in the later checks in this chapter: the under- vs well-supervised comparison (7.1), the &quot;all&quot; groups and the regional split for the stance (7.3), the merged number-of-students groups (7.4) and the student-supervisor comparison (7.8).</p>
+<p class="table-cap" id="table-36"><span class="fig-no">Table 36</span> Hypotheses on supervision and AI: verdicts</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>#</th>
+  <th>Hypothesis</th>
+  <th>Verdict</th>
+  <th>Key numbers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>Less supervision → more reliance on AI</td>
+  <td><strong>Partly supported: colleagues fill the gap first, AI mainly for writing</strong></td>
+  <td>Supervision index vs number of stages where AI is the main source ρ = −0.19 (p = 0.012); with experience and own AI use controlled ρ = −0.24 (p = 0.002). Under- vs well-supervised students (section 7.1): the supervisor is the main source at 1.0 vs 2.4 of six stages (p &lt; 0.001), colleagues at 1.4 vs 0.7 (p = 0.008), AI at 2.3 vs 1.7 (p = 0.09, not significant). Colleagues replace the supervisor clearly for conceptualization (42% vs 4%) and, borderline, for study design (38% vs 13%); AI does so borderline for writing (47% vs 20%, p = 0.007, about 0.10 after correction). General AI use does not differ (weekly use 79% vs 85%).</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>Student-supervisors mirror their supervisors</td>
+  <td><strong>Partly supported</strong></td>
+  <td>Own stance (H5) vs their supervisor's (G4) ρ = 0.57 (p = 0.002, n = 27): 15 of 27 the same, 7 more restrictive, 5 more permissive. The level matches too: 31% simply encourage AI, and 34% say their own supervisor does. Comfort with supervisor AI feedback (G3b) vs own use of AI for feedback (H4c) ρ = 0.68. Own AI use predicts their stance even more strongly (ρ = 0.80). Both they and their supervisors (as they describe them) are far more permissive than supervisors without a supervisor of their own (8% simply encourage; 7.8).</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>Student-supervisors see a shift vs two years ago</td>
+  <td><strong>Not testable</strong></td>
+  <td>Only 7 of 33 were asked H2/H3 (3+ years of supervising). Of these, 6 find it harder to tell what students understand and 6 spend more time checking. What can be shown is how they supervise now: more AI-positive and permissive than senior supervisors (7.8).</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>Students are fine with their own AI use but not with the supervisor's AI feedback</td>
+  <td><strong>Supported</strong></td>
+  <td>All students (175): comfortable disclosing own use 48% (uncomfortable 30%) vs comfortable with supervisor AI feedback 24% (uncomfortable 57%); means +0.25 vs −0.60, Wilcoxon p ≈ 10⁻¹¹. Only 37 of 175 are comfortable with both. Daily AI users: 57% vs 32%. Discomfort with disclosure is concentrated under restrictive supervisors (75% of weekly users with a limiting or prohibiting supervisor; 7.7).</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>Perceived and actual stance differ</td>
+  <td><strong>Supported</strong></td>
+  <td>All students see their supervisors as more permissive (mean 2.85, n = 162) than all supervisors see themselves (2.38, n = 126), Mann–Whitney p = 0.0017. 33% of students report a supervisor who simply <em>encourages</em> AI, but only 13% of supervisors say so; most supervisors (48%) <em>encourage AI for some tasks and discourage it for others</em>, which students may read as plain encouragement (7.3). The gap is widest for supervisors without a supervisor of their own (8% simply encourage). It holds in every region; Asia is the most permissive on both sides (7.3, stance by region). Few say no stance was expressed (3–4% on both sides), yet 15% of supervisors (21 of 137) discuss AI use with students never or rarely. Different people answer G4 and H5, so this compares groups, not pairs.</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td>More students → more AI use and a more permissive stance</td>
+  <td><strong>Not supported (weak trend for the stance)</strong></td>
+  <td>Number of students (1–2, 3–5, 6 or more) vs own AI tools use ρ = 0.06, agents 0.05, AI for feedback 0.07, PhD tasks to AI 0.15 (all n.s.). The stance moves the expected way but not significantly (ρ = 0.14, p = 0.13): limits or prohibits 36% (1–2 students), 28% (3–5), 22% (6 or more). Only discussing AI with students rises clearly (ρ = 0.22, p = 0.008). The stance follows own AI use instead (ρ = 0.75): all 10 supervisors who prohibit AI never use it themselves.</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig" id="fig-39"><button class="fig-btn" type="button" data-full="fig/H5_stance_by_students_and_use.png" data-caption="Figure 39. Hypothesis 6: supervisors&#x27; stance (H5) by number of students (H1: 1–2, 3–5, 6 or more) and by own AI use (C1)" aria-label="Enlarge figure 39: Hypothesis 6: supervisors&#x27; stance (H5) by number of students (H1: 1–2, 3–5, 6 or more) and by own AI use (C1)"><img src="fig/H5_stance_by_students_and_use.png" alt="Hypothesis 6: supervisors&#x27; stance (H5) by number of students (H1: 1–2, 3–5, 6 or more) and by own AI use (C1)" loading="lazy"></button><figcaption><span class="fig-no">Figure 39</span> Hypothesis 6: supervisors&#x27; stance (H5) by number of students (H1: 1–2, 3–5, 6 or more) and by own AI use (C1) <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<h2 id="7-7-further-patterns">7.7 Further patterns</h2>
+<p><strong>The supervisor's stance goes with the student's AI use.</strong> Students whose supervisor is more permissive (G4) use AI tools (ρ = 0.33) and agents (0.37) more, delegate more work (D, 0.39), name AI as the main source at more stages (0.35) and are more comfortable telling the supervisor (0.32). These links hold after controlling for experience, Asia and NLP venue (ρ = 0.26–0.34, all p ≤ 0.001). The data cannot say whether the stance drives the use or AI-keen students choose permissive supervisors.</p>
+<p><strong>Hidden use is concentrated under restrictive supervisors.</strong> Among students and student-supervisors who use AI weekly or more:</p>
+<p class="table-cap" id="table-37"><span class="fig-no">Table 37</span> Weekly AI users who are uncomfortable telling their supervisor about it (G3a), by the supervisor&#x27;s stance (G4)</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Supervisor's stance</th>
+  <th>Weekly+ users</th>
+  <th>Uncomfortable disclosing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Limits or prohibits</td>
+  <td>8</td>
+  <td>75%</td>
+</tr>
+<tr>
+  <td>Allows</td>
+  <td>35</td>
+  <td>20%</td>
+</tr>
+<tr>
+  <td>Encourages (some tasks or all)</td>
+  <td>96</td>
+  <td>16%</td>
+</tr>
+<tr>
+  <td>Not expressed / other</td>
+  <td>8</td>
+  <td>38%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Transparency runs in a chain.</strong> Supervisors who tell students about their own AI feedback also discuss AI with students more (ρ = 0.59); their stance does not matter (ρ = −0.12, n.s.). Whether students say which parts were done with AI goes with discussing AI (0.43), not with the stance (0.02): 36% under limiting supervisors vs 35% under encouraging ones. 13 supervisors answered how often they tell students about AI feedback although they never use AI for it.</p>
+<p><strong>Delegation and expectations.</strong> Supervisors who let AI do former PhD-student tasks more often also report rising productivity expectations of students (ρ = 0.47): 59% of frequent delegators (n = 17) vs 11% of non-delegators (n = 44).</p>
+<p><strong>AI as main source matches delegation.</strong> Where students name AI as the main source for a stage, they also delegate more of that stage to AI in section D (e.g. data collection 3.11 vs 1.96).</p>
+<p><strong>Views on productivity and juniors by role (F1, F2; −2 … +2).</strong> Students see the largest gain in their own productivity (+1.26; student-supervisors +1.03, supervisors +0.55). For junior researchers, students are mildly negative (−0.48), student-supervisors (−0.97) and supervisors (−1.11) more so. For senior researchers: students +0.35, student-supervisors +0.25, supervisors −0.21.</p>
+<p class="table-cap" id="table-38"><span class="fig-no">Table 38</span> F3 themes by role, % of each role&#x27;s F3 answers</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Theme</th>
+  <th>Students (67)</th>
+  <th>Student-sup. (17)</th>
+  <th>Supervisors (55)</th>
+  <th>Independent (22)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Flood of low-quality AI-generated work</td>
+  <td>46</td>
+  <td>53</td>
+  <td>51</td>
+  <td>36</td>
+</tr>
+<tr>
+  <td>Skill erosion and over-reliance</td>
+  <td>30</td>
+  <td>35</td>
+  <td>36</td>
+  <td>45</td>
+</tr>
+<tr>
+  <td>Overloaded peer review and publication system</td>
+  <td>25</td>
+  <td>29</td>
+  <td>24</td>
+  <td>14</td>
+</tr>
+<tr>
+  <td>Errors and unverified work</td>
+  <td>18</td>
+  <td>12</td>
+  <td>16</td>
+  <td>18</td>
+</tr>
+<tr>
+  <td>Pressure to publish more and faster</td>
+  <td>9</td>
+  <td>41</td>
+  <td>16</td>
+  <td>23</td>
+</tr>
+<tr>
+  <td>Shallow and homogeneous research and writing</td>
+  <td>12</td>
+  <td>18</td>
+  <td>18</td>
+  <td>18</td>
+</tr>
+<tr>
+  <td>Productivity and speed</td>
+  <td>22</td>
+  <td>24</td>
+  <td>9</td>
+  <td>5</td>
+</tr>
+<tr>
+  <td>Early-career researchers disadvantaged</td>
+  <td>10</td>
+  <td>35</td>
+  <td>13</td>
+  <td>9</td>
+</tr>
+<tr>
+  <td>Ethics, environment and dependence on big tech</td>
+  <td>0</td>
+  <td>12</td>
+  <td>20</td>
+  <td>36</td>
+</tr>
+<tr>
+  <td>Less human exchange, meaning and well-being</td>
+  <td>1.5</td>
+  <td>24</td>
+  <td>15</td>
+  <td>14</td>
+</tr>
+</tbody>
+</table></div>
+<p>Student-supervisors write most about <strong>publication pressure</strong> (41%) and <strong>early-career researchers</strong> (35%); students write most about <strong>productivity</strong> and almost never about ethics. With 17 student-supervisors, one answer is 6 points.</p>
+<p><strong>Caveats.</strong> All results are cross-sectional and self-reported. Students and supervisors are different people, not matched pairs. Several subgroups are small (student-supervisors 33; restrictive supervisors 8–10), and many tests were run, so single p-values between 0.01 and 0.05 should be read with care.</p>
+<h2 id="7-8-student-supervisors-a-more-ai-positive-kind-">7.8 Student-supervisors: a more AI-positive kind of supervisor</h2>
+<p>Student-supervisors are still students themselves: they supervise others while being supervised (mean experience 6.0 years, against 13.1 for supervisors). They supervise in a visibly different way from senior supervisors. They are <strong>more AI-positive in their own work and more permissive towards their students</strong>, but <strong>not more engaged in talking about AI</strong>: they discuss it less, and their students tell them less.</p>
+<p>To see which differences come with the student-supervisor role and which come with being early in one's career, supervisors (who have no supervisor) are split into <strong>0–10 years</strong> (35) and <strong>11+ years</strong> (72) of experience.</p>
+<figure class="fig" id="fig-40"><button class="fig-btn" type="button" data-full="fig/H_student_supervisors_vs_supervisors.png" data-caption="Figure 40. Student-supervisors vs supervisors with 0–10 and 11+ years of experience: stance (H5), supervision practice (H4), own AI use (C1, D) and views (F1, F2)" aria-label="Enlarge figure 40: Student-supervisors vs supervisors with 0–10 and 11+ years of experience: stance (H5), supervision practice (H4), own AI use (C1, D) and views (F1, F2)"><img src="fig/H_student_supervisors_vs_supervisors.png" alt="Student-supervisors vs supervisors with 0–10 and 11+ years of experience: stance (H5), supervision practice (H4), own AI use (C1, D) and views (F1, F2)" loading="lazy"></button><figcaption><span class="fig-no">Figure 40</span> Student-supervisors vs supervisors with 0–10 and 11+ years of experience: stance (H5), supervision practice (H4), own AI use (C1, D) and views (F1, F2) <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<p class="table-cap" id="table-39"><span class="fig-no">Table 39</span> Student-supervisors vs supervisors (no supervisor of their own), % of each group; p = Fisher&#x27;s exact test on the share, student-supervisors vs all supervisors</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Item</th>
+  <th>Student-supervisors (33)</th>
+  <th>All supervisors (107)</th>
+  <th>Supervisors 0–10 years (35)</th>
+  <th>Supervisors 11+ years (72)</th>
+  <th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Stance (H5)</strong></td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>Simply encourages AI</td>
+  <td>31%</td>
+  <td>8%</td>
+  <td>12%</td>
+  <td>6%</td>
+  <td>0.004</td>
+</tr>
+<tr>
+  <td>Limits or prohibits AI</td>
+  <td>24%</td>
+  <td>31%</td>
+  <td>30%</td>
+  <td>31%</td>
+  <td>0.64</td>
+</tr>
+<tr>
+  <td><strong>Own AI use and views</strong></td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>Uses AI tools daily (C1)</td>
+  <td>64%</td>
+  <td>42%</td>
+  <td>63%</td>
+  <td>32%</td>
+  <td>0.045</td>
+</tr>
+<tr>
+  <td>Uses AI agents weekly or more (C1)</td>
+  <td>61%</td>
+  <td>38%</td>
+  <td>51%</td>
+  <td>32%</td>
+  <td>0.028</td>
+</tr>
+<tr>
+  <td>AI does some parts or more of the work, on average (D)</td>
+  <td>54%</td>
+  <td>27%</td>
+  <td>37%</td>
+  <td>22%</td>
+  <td>0.020</td>
+</tr>
+<tr>
+  <td>AI made own productivity better (F1)</td>
+  <td>74%</td>
+  <td>53%</td>
+  <td>56%</td>
+  <td>52%</td>
+  <td>0.060</td>
+</tr>
+<tr>
+  <td>AI is good for senior researchers (F2)</td>
+  <td>50%</td>
+  <td>38%</td>
+  <td>40%</td>
+  <td>37%</td>
+  <td>0.28</td>
+</tr>
+<tr>
+  <td><strong>Supervision practice (H4)</strong></td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>Gives AI former PhD-student tasks, sometimes or more</td>
+  <td>63%</td>
+  <td>40%</td>
+  <td>53%</td>
+  <td>33%</td>
+  <td>0.048</td>
+</tr>
+<tr>
+  <td>Uses AI to prepare feedback, at least rarely</td>
+  <td>47%</td>
+  <td>39%</td>
+  <td>48%</td>
+  <td>35%</td>
+  <td>0.54</td>
+</tr>
+<tr>
+  <td>Discusses AI use with students often/always</td>
+  <td>41%</td>
+  <td>50%</td>
+  <td>64%</td>
+  <td>43%</td>
+  <td>0.42</td>
+</tr>
+<tr>
+  <td>Students say which parts were AI, often/always</td>
+  <td>16%</td>
+  <td>42%</td>
+  <td>34%</td>
+  <td>45%</td>
+  <td>0.010</td>
+</tr>
+</tbody>
+</table></div>
+<p>Group sizes are the maximum; each item counts those who answered it (e.g. 29 student-supervisors and 97 supervisors for H5). <em>Supervisors</em> here supervise and have no supervisor (the H5 rows match the <em>Supervisors</em> row of the stance table above).</p>
+<p><strong>What is statistically different from senior supervisors.</strong> Compared with all supervisors, six of the differences in the table are significant at p &lt; 0.05 (Fisher's test on the shares), and the productivity gain is significant on the full answer scale (Mann–Whitney):</p>
+<ul>
+<li><strong>They encourage AI outright:</strong> 31% say they simply encourage their students to use AI, against 8% of supervisors (p = 0.004), and fewer limit or prohibit it.</li>
+<li><strong>They use AI more themselves:</strong> daily AI use 64% vs 42%, weekly agent use 61% vs 38%, and AI does a larger share of their research work (D; 54% vs 27% have AI doing at least some parts on average, Mann–Whitney p = 0.004, the one difference that also passes the Holm correction over all twelve items).</li>
+<li><strong>They hand more to AI:</strong> 63% give AI tasks they would once have given to a PhD student, against 40% (p = 0.048).</li>
+<li><strong>They feel the gain:</strong> 74% say AI made them more productive, against 53% (Mann–Whitney p = 0.020).</li>
+<li><strong>But their students tell them less:</strong> only 16% say their students often or always tell them which parts were done with AI, against 42% of supervisors (p = 0.010). They also discuss AI with students less often than supervisors with 0–10 years (41% vs 64%, p ≈ 0.08).</li>
+</ul>
+<p><strong>Role or career stage?</strong> Comparing with supervisors who are also early in their career (0–10 years) separates the two:</p>
+<ul>
+<li><strong>Own AI use is a career-stage pattern.</strong> Junior supervisors use AI almost as much (daily use 63% vs 64%). The big drop is among supervisors with 11+ years (32%).</li>
+<li><strong>The permissive stance and the low disclosure look specific to student-supervisors.</strong> Junior supervisors are closer to senior ones than to student-supervisors on <em>simply encourages</em> (12% vs 31%) and on students telling them about AI (34% vs 16%).</li>
+</ul>
+<p>None of the differences between student-supervisors and junior supervisors is significant on its own (all p &gt; 0.07), because both groups are small (about 30 each). The pattern is consistent, but it needs a larger sample to confirm.</p>
+<p><strong>A possible reading.</strong> Student-supervisors supervise the way they work themselves: AI is part of their daily routine, so they encourage it rather than regulate it. Their students may treat them more as peers than as supervisors, which would fit the low disclosure. Their stance is also close to what they report about their own supervisor (31% simply encourage AI; 34% say their own supervisor does), and 15 of 27 take the same stance as their supervisor (Hypothesis 2), so part of the permissive stance may be passed down from their own supervision.</p>
+<h1 id="chapter-8-equity-in-research">Chapter 8. Equity in research</h1>
+<p>How the effects of AI on research are shared out between groups of researchers.</p>
+<h2 id="8-1-publishing-pressure-who-feels-it">8.1 Publishing pressure: who feels it?</h2>
+<p>Publishing pressure appears in several places in the survey. Choice questions: F6 lists <em>pressure to publish more and faster</em> among the main concerns about AI (at most three), and F7 asks whether that concern has affected the respondent's own work. Two related items: F6 <em>more low-quality or incremental papers</em>, and H3 <em>my expectations of students' productivity</em> (supervisors with 3+ years). Free text: the pressure theme in the hand coding of F3 and of the last question. The other free-text fields have no mention of it.</p>
+<figure class="fig" id="fig-41"><button class="fig-btn" type="button" data-full="fig/EQ_publish_pressure_by_experience.png" data-caption="Figure 41. Publishing pressure by career stage: as a main concern (F6) and felt in own work (F7), and whose pressure the free-text answers describe" aria-label="Enlarge figure 41: Publishing pressure by career stage: as a main concern (F6) and felt in own work (F7), and whose pressure the free-text answers describe"><img src="fig/EQ_publish_pressure_by_experience.png" alt="Publishing pressure by career stage: as a main concern (F6) and felt in own work (F7), and whose pressure the free-text answers describe" loading="lazy"></button><figcaption><span class="fig-no">Figure 41</span> Publishing pressure by career stage: as a main concern (F6) and felt in own work (F7), and whose pressure the free-text answers describe <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<p class="table-cap" id="table-40"><span class="fig-no">Table 40</span> Publishing pressure by years of experience (count of base and %)</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Measure</th>
+  <th>0–6 years</th>
+  <th>7–10 years</th>
+  <th>11+ years</th>
+  <th>Test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Pressure to publish is a main concern (F6)</strong></td>
+  <td><strong>60/171 (35%)</strong></td>
+  <td>12/53 (23%)</td>
+  <td><strong>13/101 (13%)</strong></td>
+  <td>p &lt; 0.001</td>
+</tr>
+<tr>
+  <td>It has affected my own work (F7), % of everyone</td>
+  <td>50/171 (29%)</td>
+  <td>10/53 (19%)</td>
+  <td>9/101 (9%)</td>
+  <td>p &lt; 0.001</td>
+</tr>
+<tr>
+  <td>It has affected my own work (F7), % of those who chose it</td>
+  <td>50/60 (83%)</td>
+  <td>10/12 (83%)</td>
+  <td>9/13 (69%)</td>
+  <td>n.s.</td>
+</tr>
+<tr>
+  <td>Related: more low-quality or incremental papers (F6)</td>
+  <td>109/171 (64%)</td>
+  <td>39/53 (74%)</td>
+  <td>56/101 (55%)</td>
+  <td>n.s.</td>
+</tr>
+<tr>
+  <td>Related: my expectations of students' productivity rose (H3)</td>
+  <td>4/9</td>
+  <td>6/12</td>
+  <td>16/66 (24%)</td>
+  <td>n.s.</td>
+</tr>
+<tr>
+  <td>Pressure theme in F3 (% of F3 answers)</td>
+  <td>16/84 (19%)</td>
+  <td>2/24 (8%)</td>
+  <td>9/53 (17%)</td>
+  <td>n.s.</td>
+</tr>
+<tr>
+  <td>Pressure theme in the last question (% of answers)</td>
+  <td>2/29</td>
+  <td>1/9</td>
+  <td>0/31</td>
+  <td>n.s.</td>
+</tr>
+<tr>
+  <td><strong>Any of the above: F6, F7 or free text</strong></td>
+  <td><strong>68/171 (40%)</strong></td>
+  <td>15/53 (28%)</td>
+  <td><strong>21/101 (21%)</strong></td>
+  <td>p = 0.004</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tests: chi-square across the three groups (H3: too few supervisors with 0–10 years for a test to mean much).</p>
+<ul>
+<li><strong>Young researchers name publishing pressure far more often.</strong> As a main concern it falls steadily with experience: 34% (0–3 years), 37% (4–6), 23% (7–10), 20% (11–15), 8% (16+). For the 0–6 group it is the fourth of eight concerns; for 11+ it is near the bottom, where plagiarism and undisclosed AI content rank higher (35%).</li>
+<li><strong>Those who name it feel it.</strong> About 8 in 10 who chose the concern say it has affected their own work, in every group. As a share of everyone, that is 29% of the 0–6 group against 9% of the 11+ group.</li>
+<li><strong>It is about career stage, not AI use.</strong> Among AI users alone the gap is the same (38% for 0–6 vs 15% for 11+). Non-users rarely name it at all (10%).</li>
+<li><strong>Both groups see the result.</strong> The flood of low-quality or incremental papers is a main concern for 55–74% in every group.</li>
+</ul>
+<p><strong>Whose pressure? Young researchers feel it; experienced researchers see it in others.</strong> In free text the shares are similar (F3: 19% of 0–6 answers, 17% of 11+), but the perspective differs. Each of the 30 free-text mentions was assigned one perspective:</p>
+<p class="table-cap" id="table-41"><span class="fig-no">Table 41</span> Free-text mentions of publishing pressure (F3 and last question) by whose pressure they describe</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Group</th>
+  <th>Own or early-career</th>
+  <th>Students</th>
+  <th>The system</th>
+  <th>Mentions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0–6 years</td>
+  <td><strong>11</strong></td>
+  <td>0</td>
+  <td>7</td>
+  <td>18</td>
+</tr>
+<tr>
+  <td>7–10 years</td>
+  <td>0</td>
+  <td>0</td>
+  <td>3</td>
+  <td>3</td>
+</tr>
+<tr>
+  <td>11+ years</td>
+  <td>1</td>
+  <td>2</td>
+  <td><strong>6</strong></td>
+  <td>9</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Young respondents describe pressure on themselves or on people entering the field:</strong> &quot;making it more difficult for early career researchers like me to get a foot in the door&quot; (67), &quot;greatly increased expectations put on researchers entering the field&quot; (470), &quot;too much expectation of immediate productivity&quot; (482), &quot;Early researchers are pressured to publish quicker at the cost of poorer execution&quot; (417), &quot;I feel pressured to use commercial LLMs … to increase my productivity&quot; (158).</li>
+<li><strong>Experienced respondents describe the system, or pressure on students:</strong> &quot;Research was already plagued by quantity over substance&quot; (147), &quot;Fake productivity is not progress&quot; (291), &quot;the misconception that the primary aim of academia is outputs not knowledge&quot; (300); &quot;Young researchers feel a false need to use these tools to 'get ahead'&quot; (177), &quot;Students feel pressure to use the technology&quot; (711). Only one describes it for themselves: &quot;I can write more papers now … incentives tell me to do that&quot; (694).</li>
+</ul>
+<p class="note"><strong>Caveats:</strong> F6 allowed at most three concerns, so it shows priorities, not how many people feel pressure at all. One person assigned the free-text perspectives; the free-text groups are small.</p>
+
+<h1 id="open-questions">Open questions</h1>
+<ol>
+<li><em>Decided 24 Nov 2026:</em> &quot;Other&quot; respondents are kept unless rules R1–R3 apply (chapter 1); speeders are excluded by R4.</li>
+<li>Decide whether to code the F4 and F6 <em>Other</em> answers. Candidate codes for F6: <em>all of the above / limit of three</em> (13), <em>environmental impact</em> (4), <em>peer review and publishing system</em> (3); F4 <em>Other</em> adds no new benefit.</li>
+<li>Note for reporting: F6 shares are capped by the three-option limit (93% used all three), so they understate concern levels.</li>
+<li>Whether to analyse partial responses: 32 consenting respondents stopped at pages 6–10 (sections A–C complete, D mostly complete) and 19 more at page 5. Suggested use: a sensitivity check for sections A–D, not part of the main results; they would need the same screening, and the consent text should cover incomplete responses.</li>
+<li><em>Done 24 Nov 2026:</em> where non-users come from, by venue and field group (section 1.4).</li>
+</ol>
+<h1 id="completion-time-by-length">Completion time by length</h1>
+<p>Respondents who wrote more free text took longer: the median completion time rises from 11.2 minutes (no free text) to 19.8 minutes (more than 600 characters), so the recorded times look credible. This check uses all 344 complete responses with consent, before the screening in chapter 1.</p>
+<p>Text length = characters summed over four free-text fields: C4 <em>Other</em> (limits of AI use), D8 (other research tasks), F3 (why you see it this way) and the final comment. Each dot in the chart is one respondent (log scale); the circle is the group median, the diamond the mean.</p>
+<figure class="fig" id="fig-42"><button class="fig-btn" type="button" data-full="fig/completion_time_by_text_length.png" data-caption="Figure 42. Completion time by amount of free text written" aria-label="Enlarge figure 42: Completion time by amount of free text written"><img src="fig/completion_time_by_text_length.png" alt="Completion time by amount of free text written" loading="lazy"></button><figcaption><span class="fig-no">Figure 42</span> Completion time by amount of free text written <span class="fig-hint">Click to enlarge</span></figcaption></figure>
+
+<p class="table-cap" id="table-42"><span class="fig-no">Table 42</span> Completion time by amount of free text (all 344 complete responses with consent)</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Free text written</th>
+  <th>Respondents</th>
+  <th>Median (min)</th>
+  <th>Mean (min)</th>
+  <th>Under 6.7 min</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>None</td>
+  <td>149</td>
+  <td>11.2</td>
+  <td>17.5</td>
+  <td>17</td>
+</tr>
+<tr>
+  <td>1–100 characters</td>
+  <td>42</td>
+  <td>12.8</td>
+  <td>19.9</td>
+  <td>1</td>
+</tr>
+<tr>
+  <td>101–300 characters</td>
+  <td>53</td>
+  <td>13.1</td>
+  <td>27.9</td>
+  <td>2</td>
+</tr>
+<tr>
+  <td>301–600 characters</td>
+  <td>52</td>
+  <td>16.7</td>
+  <td>27.5</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>More than 600 characters</td>
+  <td>48</td>
+  <td>19.8</td>
+  <td>26.2</td>
+  <td>0</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Fast respondents are almost all people who wrote no free text: 17 of the 20 under half the overall median (6.7 minutes).</li>
+<li>A deliberate skim-read of the survey took 7.5 minutes, so finishing in under 7 minutes is treated as suspicious.</li>
+<li>6 of the 20 fastest started the survey in Chinese and may simply read faster in their first language.</li>
+</ul>
+<h2 id="data-quality-flags">Data-quality flags</h2>
+<p>Nine checks were computed for each complete response; none of them is used to exclude respondents (speeders are handled by rule R4, below). Most respondents have no flag (259 of 344), 69 have one and 16 have two or more.</p>
+<p class="table-cap" id="table-43"><span class="fig-no">Table 43</span> Data-quality flags (all 344 complete responses with consent)</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Flag</th>
+  <th>Rule</th>
+  <th>Flagged</th>
+  <th>% of those shown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Fast</td>
+  <td>Completion time under 7 minutes</td>
+  <td>24</td>
+  <td>7.0%</td>
+</tr>
+<tr>
+  <td>H4 N/A</td>
+  <td>An H4 item left blank, except &quot;I tell students…&quot; when the person never uses AI for feedback</td>
+  <td>22</td>
+  <td>15.2%</td>
+</tr>
+<tr>
+  <td>First option</td>
+  <td>First option from the top picked in 7 or more of 11 questions with a known order</td>
+  <td>16</td>
+  <td>4.7%</td>
+</tr>
+<tr>
+  <td>G1 identical</td>
+  <td>Same answer for all 6 G1 items</td>
+  <td>12</td>
+  <td>6.5%</td>
+</tr>
+<tr>
+  <td>G2 identical</td>
+  <td>Same answer for all 4 G2 items</td>
+  <td>11</td>
+  <td>6.0%</td>
+</tr>
+<tr>
+  <td>Don't know</td>
+  <td>&quot;Don't know&quot; in more than 50% of 16 items (E2, F1, F2, F8, F9)</td>
+  <td>7</td>
+  <td>2.0%</td>
+</tr>
+<tr>
+  <td>D1–D7 identical</td>
+  <td>Same answer in 80% or more of the answered tasks, not counting &quot;No AI&quot;</td>
+  <td>6</td>
+  <td>2.1%</td>
+</tr>
+<tr>
+  <td>Can't say</td>
+  <td>&quot;Can't say&quot; in more than 50% of the 9 H2–H3 items</td>
+  <td>3</td>
+  <td>3.2%</td>
+</tr>
+<tr>
+  <td>AI agents &gt; AI tools</td>
+  <td>C1: agents used more often than AI tools in general (contradictory)</td>
+  <td>3</td>
+  <td>0.9%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>The flags rarely coincide with speed: only 7 of the 24 fast respondents have another flag.</li>
+<li>The strongest candidates for exclusion are fast plus at least one other flag, e.g. respondent 621 (4.0 minutes; first-option, G1 and G2 flags).</li>
+<li>H4 N/A is the weakest flag: most cases are the item on tasks previously given to a PhD student, which may not apply to every supervisor.</li>
+<li>Checks dropped as uninformative: experience vs supervision and &quot;Nothing limits me&quot; with other limits (both could not occur), and identical E2 answers (often a genuine opinion).</li>
+</ul>
+<p>Per-respondent results: <code>data/respondent_flags.csv</code>.</p>
+<h2 id="speeders-rule-r4">Speeders (rule R4)</h2>
+<p>Respondents who finished in less than half the typical time for the pages they were shown are excluded (3 of 344: 621, 25, 401). The survey shows different pages depending on the answers (section D only to AI users, G only to respondents with a supervisor, H only to supervisors), so the threshold is set per route rather than as one cut-off for everyone.</p>
+<ol>
+<li><strong>Reference group:</strong> respondents with no free text or at most 100 characters (191), so that writing comments does not count as being slow.</li>
+<li><strong>Pages left open:</strong> times above Q3 + 1.5 × IQR on the log scale (41.2 minutes) are removed from the reference group (7).</li>
+<li><strong>Typical time:</strong> for each page the median time in the reference group; a respondent's typical time is the sum over the pages they were shown.</li>
+<li><strong>Speeder:</strong> completion time under half the typical time.</li>
+</ol>
+<p class="table-cap" id="table-44"><span class="fig-no">Table 44</span> Speeder thresholds by the pages shown (rule R4)</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Pages shown</th>
+  <th>Respondents</th>
+  <th>Typical time (min)</th>
+  <th>Threshold (min)</th>
+  <th>Speeders</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>8 (A–C, E, F; non-users without supervision roles)</td>
+  <td>13</td>
+  <td>7.1</td>
+  <td>3.6</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>9 (+ D, G or H)</td>
+  <td>74</td>
+  <td>8.5–9.0</td>
+  <td>4.3–4.5</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>10 (+ two of D, G, H)</td>
+  <td>227</td>
+  <td>10.0–10.5</td>
+  <td>5.0–5.2</td>
+  <td>2 (621, 25)</td>
+</tr>
+<tr>
+  <td>11 (all pages)</td>
+  <td>30</td>
+  <td>11.9</td>
+  <td>6.0</td>
+  <td>1 (401)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>A single threshold of half the median total time (5.7 minutes) was considered and rejected: it flagged three non-users whose short route takes about 7 minutes and missed 401, who saw all 11 pages.</li>
+<li>The three speeders are also the fastest on a page-by-page measure (median ratio of page time to the page's median: 0.33–0.53), so two independent measures agree.</li>
+<li>Details and all route combinations: <code>data_quality_review.md</code> (sections 5–6).</li>
+</ul>
+
+    </article>
+  </main>
+</div>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lb-caption">
+  <div class="lb-bar"><span id="lb-caption"></span><button type="button" id="lb-size">Actual size</button><button type="button" id="lb-close">Close</button></div>
+  <div class="lb-stage" id="lb-stage"><img id="lb-img" alt=""></div>
+</div>
+
+<script>
+(() => {
+  const box = document.getElementById("lightbox"), img = document.getElementById("lb-img"),
+        cap = document.getElementById("lb-caption"), stage = document.getElementById("lb-stage"),
+        sizeBtn = document.getElementById("lb-size");
+  let opener = null;
+  function setActual(on) { stage.classList.toggle("actual", on); sizeBtn.textContent = on ? "Fit to screen" : "Actual size"; }
+  function open(btn) {
+    opener = btn; img.src = btn.dataset.full; img.alt = btn.dataset.caption; cap.textContent = btn.dataset.caption;
+    setActual(false); box.hidden = false; document.body.style.overflow = "hidden"; document.getElementById("lb-close").focus();
+  }
+  function close() { box.hidden = true; document.body.style.overflow = ""; if (opener) opener.focus(); }
+  document.querySelectorAll(".fig-btn").forEach(b => b.addEventListener("click", () => open(b)));
+  document.querySelectorAll(".tabs").forEach(list => {
+    const tabs = [...list.querySelectorAll('[role="tab"]')];
+    function select(t) {
+      tabs.forEach(o => { const on = o === t; o.setAttribute("aria-selected", on); o.tabIndex = on ? 0 : -1;
+        document.getElementById(o.getAttribute("aria-controls")).hidden = !on; });
+    }
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => select(t));
+      t.addEventListener("keydown", e => {
+        const k = {ArrowRight: 1, ArrowLeft: -1}[e.key];
+        if (k) { const nt = tabs[(i + k + tabs.length) % tabs.length]; select(nt); nt.focus(); e.preventDefault(); }
+      });
+    });
+  });
+  document.getElementById("lb-close").addEventListener("click", close);
+  sizeBtn.addEventListener("click", () => setActual(!stage.classList.contains("actual")));
+  img.addEventListener("click", () => setActual(!stage.classList.contains("actual")));
+  box.addEventListener("click", e => { if (e.target === box) close(); });
+  document.addEventListener("keydown", e => { if (!box.hidden && e.key === "Escape") close(); });
+})();
+</script>
